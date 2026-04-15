@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Springs Cottage — Rome, Georgia</title>
+<meta name="description" content="Hidden Springs Cottage — a 5-star retreat on a natural spring and twin ponds in Rome, Georgia. Built by hand from a $106k auction property. Let the water do its work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & ROOT ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --forest:#1E3022;--forest2:#2D4A30;--flt:#4A7A52;--fltlt:#6B9970;
+  --gold:#B8843A;--glt:#D4A85A;--gpale:#F2E8D5;--gcream:#FAF5EC;
+  --cream:#F8F4EE;--warm:#FDFAF6;--white:#FFFFFF;
+  --bark:#2E1A0E;--bark2:#4A2E18;
+  --stone:#6B6259;--slt:#A8A099;--vlt:#E8E2DA;
+  --txt:#18140F;--mid:#3D3328;--muted:#7A7068;
+  --bdr:rgba(70,55,40,0.12);--bdr2:rgba(70,55,40,0.22);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+  --body:'Lora',serif;
+}
+body{font-family:var(--body);background:var(--cream);color:var(--txt);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 3rem;
+  transition:padding .4s, background .4s, border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  padding:.9rem 3rem;
+  background:rgba(248,244,238,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--bdr);
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.15rem;font-weight:400;
+  letter-spacing:.06em;color:var(--cream);transition:color .4s;
+}
+nav.scrolled .nav-logo{color:var(--forest)}
+.nav-logo em{font-style:italic;color:var(--glt);transition:color .4s}
+nav.scrolled .nav-logo em{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-family:var(--sans);font-size:.7rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(248,244,238,.75);transition:color .3s;
+}
+nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--cream)}
+nav.scrolled .nav-links a:hover{color:var(--forest)}
+.nav-book{
+  background:var(--gold)!important;color:var(--bark)!important;
+  padding:.45rem 1.3rem;border-radius:1px;
+  font-weight:600!important;letter-spacing:.14em!important;
+  transition:background .2s!important;
+}
+.nav-book:hover{background:var(--glt)!important}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:22px;height:1px;background:var(--cream);transition:.3s}
+nav.scrolled .nav-hamburger span{background:var(--mid)}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;height:100vh;min-height:600px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom, rgba(10,20,12,.52) 0%, rgba(15,28,16,.28) 45%, rgba(8,16,10,.72) 100%);
+}
+.hero-content{
+  position:relative;z-index:1;text-align:center;
+  padding:0 2rem;max-width:780px;
+  animation:heroReveal 1.4s cubic-bezier(.22,1,.36,1) forwards;
+  opacity:0;
+}
+@keyframes heroReveal{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-eyebrow{
+  font-family:var(--sans);font-size:.68rem;font-weight:500;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(212,168,90,.85);margin-bottom:1.6rem;
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;width:36px;height:1px;
+  background:rgba(212,168,90,.45);
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.6rem);
+  font-weight:300;color:var(--cream);line-height:1.0;
+  margin-bottom:1.6rem;letter-spacing:.01em;
+}
+.hero h1 em{font-style:italic;color:var(--glt);display:block}
+.hero-tagline{
+  font-family:var(--body);font-style:italic;
+  font-size:clamp(.95rem,2vw,1.1rem);
+  color:rgba(248,244,238,.72);
+  max-width:500px;margin:0 auto 2.5rem;
+  line-height:1.8;
+}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  display:inline-block;background:var(--gold);color:var(--bark);
+  font-family:var(--sans);font-size:.75rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  padding:.9rem 2.2rem;border-radius:1px;
+  transition:background .2s,transform .15s;
+}
+.btn-primary:hover{background:var(--glt);transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-block;border:1px solid rgba(248,244,238,.45);
+  color:rgba(248,244,238,.88);
+  font-family:var(--sans);font-size:.75rem;font-weight:400;
+  letter-spacing:.18em;text-transform:uppercase;
+  padding:.9rem 2.2rem;border-radius:1px;
+  transition:border-color .2s,background .2s;
+}
+.btn-ghost:hover{border-color:rgba(248,244,238,.8);background:rgba(248,244,238,.08)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:rgba(248,244,238,.4);font-family:var(--sans);font-size:.62rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  animation:scrollBob 3s ease-in-out infinite;
+}
+.hero-scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,rgba(248,244,238,.4),transparent)}
+@keyframes scrollBob{0%,100%{transform:translateX(-50%) translateY(0);opacity:.4}50%{transform:translateX(-50%) translateY(8px);opacity:.8}}
+
+/* ─── FEELING BAR ─── */
+.feeling{
+  background:var(--forest);
+  display:grid;grid-template-columns:repeat(3,1fr);
+}
+.feeling-item{
+  padding:3.5rem 2.5rem;text-align:center;
+  border-right:1px solid rgba(248,244,238,.08);
+  position:relative;overflow:hidden;
+}
+.feeling-item:last-child{border-right:none}
+.feeling-img{
+  position:absolute;inset:0;opacity:.18;
+  transition:opacity .6s;
+}
+.feeling-item:hover .feeling-img{opacity:.32}
+.feeling-word{
+  position:relative;z-index:1;
+  font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:300;color:var(--cream);font-style:italic;
+  display:block;margin-bottom:.5rem;
+}
+.feeling-desc{
+  position:relative;z-index:1;
+  font-family:var(--sans);font-size:.68rem;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(212,168,90,.75);
+}
+
+/* ─── SECTIONS SHARED ─── */
+section{padding:7rem 2rem}
+.inner{max-width:1080px;margin:0 auto}
+.inner-narrow{max-width:720px;margin:0 auto}
+.section-kicker{
+  font-family:var(--sans);font-size:.65rem;font-weight:500;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--flt);
+  margin-bottom:.9rem;display:block;
+}
+.section-title{
+  font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:400;color:var(--txt);line-height:1.1;margin-bottom:1.4rem;
+}
+.section-title em{font-style:italic;color:var(--forest2)}
+.rule{width:44px;height:1px;background:var(--gold);margin:1.4rem 0}
+.body-text{
+  font-family:var(--body);font-size:1.02rem;color:var(--mid);
+  line-height:1.88;
+}
+.body-text + .body-text{margin-top:1.1rem}
+
+/* ─── THE PLACE ─── */
+.place{background:var(--warm)}
+.place-intro{
+  text-align:center;max-width:640px;margin:0 auto 5rem;
+}
+.place-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:1.5rem;
+  margin-bottom:1.5rem;
+}
+.place-feature{
+  position:relative;overflow:hidden;border-radius:2px;
+  cursor:pointer;
+}
+.place-feature img{
+  transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+.place-feature:hover img{transform:scale(1.04)}
+.place-feature.tall{grid-row:1/3;aspect-ratio:3/4}
+.place-feature.wide{aspect-ratio:16/10}
+.place-feature.square{aspect-ratio:1}
+.place-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2rem 1.5rem 1.5rem;
+  background:linear-gradient(to top,rgba(10,18,12,.85) 0%,rgba(10,18,12,0) 100%);
+  transform:translateY(8px);opacity:0;transition:all .4s;
+}
+.place-feature:hover .place-caption{transform:translateY(0);opacity:1}
+.place-caption h3{
+  font-family:var(--serif);font-size:1.4rem;font-weight:300;
+  color:var(--cream);font-style:italic;margin-bottom:.3rem;
+}
+.place-caption p{
+  font-family:var(--sans);font-size:.68rem;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(212,168,90,.85);
+}
+
+/* ─── ORIGIN STORY ─── */
+.origin{background:var(--cream)}
+.origin-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+}
+.origin-images{position:relative}
+.origin-img-main{
+  width:100%;aspect-ratio:3/4;
+  border-radius:2px;overflow:hidden;
+}
+.origin-img-float{
+  position:absolute;bottom:-2.5rem;right:-2.5rem;
+  width:52%;aspect-ratio:4/3;
+  border-radius:2px;overflow:hidden;
+  border:6px solid var(--cream);
+}
+.origin-text .quote{
+  font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.7rem);
+  font-weight:300;font-style:italic;color:var(--forest);
+  line-height:1.5;margin:1.5rem 0 1rem;
+  border-left:2px solid var(--gold);
+  padding-left:1.4rem;
+}
+.origin-stat-row{
+  display:flex;gap:2rem;margin-top:2rem;
+  border-top:1px solid var(--bdr);padding-top:1.8rem;
+  flex-wrap:wrap;
+}
+.origin-stat strong{
+  display:block;font-family:var(--serif);font-size:2rem;
+  font-weight:400;color:var(--forest);line-height:1;
+}
+.origin-stat span{
+  font-family:var(--sans);font-size:.65rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  margin-top:.3rem;display:block;
+}
+
+/* ─── CHRIS SECTION ─── */
+.chris{
+  background:var(--forest);
+  position:relative;overflow:hidden;
+}
+.chris::before{
+  content:'';position:absolute;top:0;right:0;
+  width:45%;height:100%;
+  background:rgba(0,0,0,.15);
+}
+.chris-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;min-height:600px;
+}
+.chris-text{
+  padding:6rem 5rem 6rem 2rem;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:1;
+}
+.chris-text .section-kicker{color:rgba(212,168,90,.8)}
+.chris-text .section-title{color:var(--cream)}
+.chris-text .section-title em{color:var(--glt)}
+.chris-text .rule{background:var(--gold)}
+.chris-text .body-text{color:rgba(248,244,238,.75)}
+.chris-photo{
+  position:relative;overflow:hidden;min-height:500px;
+}
+.chris-photo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 30%;
+}
+.chris-cta{
+  margin-top:2.5rem;display:inline-flex;align-items:center;gap:.8rem;
+  font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--glt);
+  border-bottom:1px solid rgba(212,168,90,.35);padding-bottom:3px;
+  transition:color .2s,border-color .2s;cursor:pointer;
+}
+.chris-cta:hover{color:var(--cream);border-color:rgba(248,244,238,.5)}
+.chris-cta-arrow{transition:transform .2s}
+.chris-cta:hover .chris-cta-arrow{transform:translateX(4px)}
+
+/* ─── COTTAGE SPACES ─── */
+.spaces{background:var(--cream)}
+.spaces-intro{text-align:center;max-width:600px;margin:0 auto 4.5rem}
+.spaces-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto auto;
+  gap:1rem;
+}
+.space-card{
+  overflow:hidden;border-radius:2px;position:relative;
+  cursor:pointer;
+}
+.space-card img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.space-card:hover img{transform:scale(1.04)}
+.sc-1{grid-column:1/6;aspect-ratio:4/3}
+.sc-2{grid-column:6/9;aspect-ratio:3/4;grid-row:1/3}
+.sc-3{grid-column:9/13;aspect-ratio:4/3}
+.sc-4{grid-column:1/4;aspect-ratio:4/3}
+.sc-5{grid-column:4/6;aspect-ratio:4/3}
+.sc-6{grid-column:9/13;aspect-ratio:4/3}
+.space-label{
+  position:absolute;bottom:1rem;left:1rem;
+  background:rgba(10,18,12,.72);backdrop-filter:blur(4px);
+  padding:.35rem .8rem;border-radius:1px;
+  font-family:var(--sans);font-size:.62rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--cream);
+}
+
+/* ─── PACKAGES ─── */
+.packages{background:var(--bark);position:relative;overflow:hidden}
+.packages::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(184,132,58,.1) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 20%,rgba(74,122,82,.12) 0%,transparent 50%);
+}
+.packages-intro{text-align:center;max-width:600px;margin:0 auto 4.5rem;position:relative}
+.packages-intro .section-title{color:var(--cream)}
+.packages-intro .section-kicker{color:rgba(212,168,90,.8)}
+.packages-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px;background:rgba(248,244,238,.08);
+  border:1px solid rgba(248,244,238,.08);
+  border-radius:2px;overflow:hidden;
+  position:relative;
+}
+.pkg-card{
+  padding:2.5rem 2rem;background:rgba(15,24,16,.5);
+  transition:background .3s;
+}
+.pkg-card:hover{background:rgba(15,24,16,.8)}
+.pkg-icon{font-size:1.6rem;margin-bottom:1.1rem;display:block}
+.pkg-card h3{
+  font-family:var(--serif);font-size:1.35rem;font-weight:400;
+  color:var(--cream);font-style:italic;margin-bottom:.6rem;
+}
+.pkg-card p{font-size:.88rem;color:rgba(248,244,238,.6);line-height:1.75;margin-bottom:1.2rem}
+.pkg-price{
+  font-family:var(--sans);font-size:.75rem;font-weight:500;
+  letter-spacing:.1em;color:var(--glt);
+}
+.pkg-link{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;
+  font-family:var(--sans);font-size:.68rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(212,168,90,.7);
+  border-bottom:1px solid rgba(212,168,90,.25);padding-bottom:2px;
+  transition:color .2s,border-color .2s;cursor:pointer;
+}
+.pkg-link:hover{color:var(--glt);border-color:rgba(212,168,90,.6)}
+
+/* ─── REVIEWS ─── */
+.reviews{background:var(--warm)}
+.reviews-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem;
+}
+.rating-block{text-align:right}
+.rating-num{
+  font-family:var(--serif);font-size:3.5rem;font-weight:300;
+  color:var(--forest);line-height:1;display:block;
+}
+.rating-stars{color:var(--gold);font-size:.9rem;letter-spacing:.12em;margin:.3rem 0}
+.rating-count{
+  font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;
+  color:var(--muted);text-transform:uppercase;
+}
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;
+}
+.review-card{
+  background:var(--cream);border:1px solid var(--bdr);
+  border-radius:2px;padding:2rem;
+}
+.review-stars{color:var(--gold);font-size:.82rem;letter-spacing:.1em;margin-bottom:1rem}
+.review-text{
+  font-family:var(--body);font-style:italic;
+  font-size:.97rem;color:var(--mid);line-height:1.82;margin-bottom:1.3rem;
+}
+.review-author{display:flex;align-items:center;gap:.75rem}
+.review-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--forest);display:flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--cream);
+  flex-shrink:0;
+}
+.review-name{font-family:var(--sans);font-size:.82rem;font-weight:500;color:var(--txt)}
+.review-when{font-family:var(--sans);font-size:.7rem;color:var(--muted)}
+.review-featured{
+  grid-column:1/-1;
+  background:var(--forest);border-color:transparent;
+}
+.review-featured .review-text{color:rgba(248,244,238,.8)}
+.review-featured .review-name{color:var(--cream)}
+.review-featured .review-when{color:rgba(248,244,238,.5)}
+.review-featured .review-stars{color:var(--glt)}
+
+/* ─── JOURNAL ─── */
+.journal{background:var(--cream)}
+.journal-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3.5rem;flex-wrap:wrap;gap:1rem;
+}
+.journal-link{
+  font-family:var(--sans);font-size:.72rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--forest);
+  border-bottom:1px solid rgba(74,122,82,.4);padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+.journal-link:hover{color:var(--forest2);border-color:var(--flt)}
+.journal-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:1.5rem;
+}
+.journal-card{
+  background:var(--warm);border:1px solid var(--bdr);
+  border-radius:2px;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.journal-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(30,48,34,.09);
+}
+.journal-img{width:100%;aspect-ratio:16/10;overflow:hidden}
+.journal-img img{transition:transform .6s ease}
+.journal-card:hover .journal-img img{transform:scale(1.04)}
+.journal-body{padding:1.6rem}
+.journal-tag{
+  font-family:var(--sans);font-size:.62rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--flt);
+  margin-bottom:.6rem;display:block;
+}
+.journal-card h3{
+  font-family:var(--serif);font-size:1.2rem;font-weight:400;
+  color:var(--txt);margin-bottom:.6rem;line-height:1.3;
+}
+.journal-card h3 em{font-style:italic;color:var(--forest2)}
+.journal-card p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.1rem}
+.journal-footer{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.journal-date{font-family:var(--sans);font-size:.7rem;color:var(--slt)}
+.journal-read{
+  font-family:var(--sans);font-size:.7rem;font-weight:500;
+  color:var(--forest);letter-spacing:.06em;
+  border-bottom:1px solid rgba(74,122,82,.3);padding-bottom:1px;
+  transition:color .2s;
+}
+.journal-read:hover{color:var(--forest2)}
+
+/* ─── THE CREDIT BRIDGE ─── */
+.bridge{
+  background:var(--gpale);
+  border-top:1px solid rgba(184,132,58,.2);
+  border-bottom:1px solid rgba(184,132,58,.2);
+  padding:5rem 2rem;
+}
+.bridge-inner{
+  max-width:860px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.bridge-text .section-kicker{color:var(--bark2)}
+.bridge-text .section-title{color:var(--bark)}
+.bridge-text .section-title em{color:var(--gold)}
+.bridge-text .rule{background:var(--gold)}
+.bridge-stat{
+  font-family:var(--serif);font-size:clamp(2.5rem,5vw,3.8rem);
+  font-weight:300;color:var(--gold);line-height:1;
+  display:block;margin:1.8rem 0 .5rem;
+}
+.bridge-stat-label{
+  font-family:var(--sans);font-size:.68rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--bark2);
+}
+.bridge-cta-row{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn-bark{
+  display:inline-block;background:var(--bark);color:var(--cream);
+  font-family:var(--sans);font-size:.72rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:.85rem 1.8rem;border-radius:1px;
+  transition:background .2s;
+}
+.btn-bark:hover{background:var(--bark2)}
+.btn-outline-bark{
+  display:inline-block;border:1px solid rgba(46,26,14,.3);
+  color:var(--bark);
+  font-family:var(--sans);font-size:.72rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:.85rem 1.8rem;border-radius:1px;
+  transition:border-color .2s,background .2s;
+}
+.btn-outline-bark:hover{border-color:var(--bark);background:rgba(46,26,14,.05)}
+.bridge-cards{display:flex;flex-direction:column;gap:1rem}
+.bridge-card{
+  background:var(--white);border:1px solid rgba(184,132,58,.2);
+  border-radius:2px;padding:1.4rem 1.6rem;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.bridge-card-icon{
+  font-size:1.4rem;flex-shrink:0;margin-top:.1rem;
+}
+.bridge-card h4{
+  font-family:var(--serif);font-size:1.05rem;font-weight:500;
+  color:var(--bark);margin-bottom:.3rem;
+}
+.bridge-card p{font-size:.85rem;color:var(--stone);line-height:1.65}
+
+/* ─── BOOK DIRECT ─── */
+.book{background:var(--forest);padding:7rem 2rem}
+.book-grid{
+  display:grid;grid-template-columns:1fr 440px;
+  gap:5rem;align-items:start;max-width:1080px;margin:0 auto;
+}
+.book .section-kicker{color:var(--fltlt)}
+.book .section-title{color:var(--cream)}
+.book .section-title em{color:var(--glt)}
+.book .rule{background:var(--gold)}
+.book .body-text{color:rgba(248,244,238,.7)}
+.perks{list-style:none;margin-top:2rem;display:flex;flex-direction:column;gap:.8rem}
+.perks li{
+  display:flex;align-items:flex-start;gap:.75rem;
+  font-family:var(--sans);font-size:.84rem;
+  color:rgba(248,244,238,.72);line-height:1.6;
+}
+.perks li::before{
+  content:'';display:inline-block;min-width:16px;height:16px;
+  border-radius:50%;background:var(--fltlt);margin-top:1px;flex-shrink:0;
+}
+.book-card{
+  background:var(--cream);border-radius:2px;
+  padding:2.5rem;
+  box-shadow:0 24px 64px rgba(5,12,6,.35);
+}
+.book-card-head{margin-bottom:1.8rem}
+.book-card-head h3{
+  font-family:var(--serif);font-size:1.6rem;font-weight:300;
+  color:var(--txt);margin-bottom:.3rem;font-style:italic;
+}
+.book-card-head p{font-size:.88rem;color:var(--muted)}
+.price-row{
+  background:var(--forest);border-radius:1px;padding:1.2rem 1.4rem;
+  display:flex;align-items:baseline;gap:.5rem;margin-bottom:2rem;
+}
+.price-amt{
+  font-family:var(--serif);font-size:2.8rem;font-weight:300;
+  color:var(--glt);line-height:1;
+}
+.price-per{
+  font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  color:rgba(248,244,238,.55);
+}
+.price-note{
+  font-family:var(--sans);font-size:.68rem;color:var(--fltlt);
+  margin-left:auto;letter-spacing:.06em;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fgroup{margin-bottom:1rem}
+.fgroup label{
+  display:block;font-family:var(--sans);font-size:.65rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem;
+}
+.fgroup input,.fgroup select,.fgroup textarea{
+  width:100%;padding:.7rem .95rem;
+  border:1px solid var(--bdr2);border-radius:1px;
+  background:var(--warm);font-family:var(--body);font-size:.9rem;
+  color:var(--txt);outline:none;transition:border-color .2s;
+  -webkit-appearance:none;
+}
+.fgroup select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7068' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .9rem center;
+  padding-right:2.5rem;
+}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{
+  border-color:var(--flt);background:var(--white);
+}
+.fgroup textarea{resize:vertical;min-height:75px}
+.form-submit{
+  width:100%;padding:1rem;background:var(--gold);color:var(--bark);
+  font-family:var(--sans);font-size:.78rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;border:none;
+  border-radius:1px;cursor:pointer;transition:background .2s;margin-top:.4rem;
+}
+.form-submit:hover{background:var(--glt)}
+.form-note{
+  text-align:center;font-family:var(--sans);font-size:.7rem;
+  color:var(--muted);margin-top:.9rem;line-height:1.65;
+}
+
+/* ─── ROME GUIDE ─── */
+.rome{background:var(--warm)}
+.rome-intro{text-align:center;max-width:580px;margin:0 auto 4rem}
+.rome-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;
+}
+.rome-card{
+  background:var(--cream);border:1px solid var(--bdr);border-radius:2px;
+  padding:1.8rem 1.5rem;transition:transform .2s,box-shadow .2s;
+}
+.rome-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(30,48,34,.07)}
+.rome-icon{font-size:1.5rem;margin-bottom:.9rem;display:block}
+.rome-card h3{
+  font-family:var(--serif);font-size:1.1rem;font-weight:500;
+  color:var(--txt);margin-bottom:.4rem;
+}
+.rome-card p{font-size:.86rem;color:var(--muted);line-height:1.7}
+.rome-dist{
+  font-family:var(--sans);font-size:.68rem;font-weight:500;
+  color:var(--flt);margin-top:.6rem;display:block;letter-spacing:.08em;
+}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem}
+.footer-inner{max-width:1080px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand{font-family:var(--serif);font-size:1.5rem;color:var(--glt);font-style:italic;margin-bottom:1rem;display:block}
+.footer-brand-text{font-size:.88rem;color:rgba(248,244,238,.45);line-height:1.75}
+.footer-col h4{
+  font-family:var(--sans);font-size:.65rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(248,244,238,.35);margin-bottom:1.1rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-col a{
+  font-family:var(--sans);font-size:.84rem;
+  color:rgba(248,244,238,.5);transition:color .2s;
+}
+.footer-col a:hover{color:var(--glt)}
+.footer-bottom{
+  border-top:1px solid rgba(248,244,238,.08);padding-top:1.8rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.8rem;
+}
+.footer-bottom p{font-family:var(--sans);font-size:.72rem;color:rgba(248,244,238,.3)}
+.footer-airbnb{
+  font-family:var(--sans);font-size:.72rem;
+  color:rgba(248,244,238,.4);transition:color .2s;
+}
+.footer-airbnb:hover{color:var(--glt)}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:1.8rem;right:1.8rem;
+  background:var(--forest);color:var(--cream);
+  font-family:var(--sans);font-size:.8rem;
+  padding:.85rem 1.3rem;border-radius:1px;
+  border-left:3px solid var(--gold);
+  box-shadow:0 8px 32px rgba(0,0,0,.2);
+  transform:translateY(80px);opacity:0;
+  transition:transform .35s,opacity .35s;
+  z-index:300;pointer-events:none;max-width:280px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{
+  opacity:1;transform:translateY(0);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.animated{opacity:0;transform:translateY(24px)}
+.reveal.animated.visible{opacity:1;transform:translateY(0)}
+/* Fallback for environments where JS observer doesn't fire */
+@media print { .reveal { opacity:1; transform:none; } }
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  nav.scrolled{padding:.8rem 1.5rem}
+  .nav-links{display:none;position:fixed;top:60px;left:0;right:0;
+    background:var(--cream);flex-direction:column;gap:0;
+    border-bottom:1px solid var(--bdr);padding:1rem 0;z-index:199}
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid var(--bdr)}
+  .nav-links a{display:block;padding:.9rem 2rem;color:var(--mid)!important}
+  .nav-hamburger{display:flex}
+  .origin-grid,.chris-grid,.book-grid,.bridge-inner{grid-template-columns:1fr}
+  .origin-img-float{display:none}
+  .chris-text{padding:4rem 2rem}
+  .chris-photo{min-height:350px}
+  .journal-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .place-grid{grid-template-columns:1fr}
+  .place-feature.tall{grid-row:auto;aspect-ratio:16/10}
+  .spaces-grid{grid-template-columns:1fr 1fr}
+  .sc-1,.sc-2,.sc-3,.sc-4,.sc-5,.sc-6{grid-column:auto;aspect-ratio:4/3;grid-row:auto}
+  .feeling{grid-template-columns:1fr}
+  .feeling-item{border-right:none;border-bottom:1px solid rgba(248,244,238,.08)}
+}
+@media(max-width:600px){
+  section{padding:5rem 1.25rem}
+  .hero h1{font-size:2.6rem}
+  .journal-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .review-featured{grid-column:auto}
+  .bridge-cta-row{flex-direction:column}
+  .origin-stat-row{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Hidden <em>Springs</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#place">The Place</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="/packages.html">Packages</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#rome">Rome Guide</a></li>
+    <li><a href="#book" class="nav-book">Book Direct</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c41b476f-9cc1-48fa-a1cb-b229aabdacee.jpeg?im_w=1200" alt="Hidden Springs Cottage — ponds at golden hour" loading="eager">
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Rome, Georgia</div>
+    <h1>Hidden Springs<em>Cottage</em></h1>
+    <p class="hero-tagline">The spring was already there.<br>We built a life around it.<br><span style="font-size:.88em;opacity:.8">Let the water do its work.</span></p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn-primary">Book Your Stay</a>
+      <a href="#story" class="btn-ghost">Our Story</a>
+    </div>
+    <!-- Lodgify Search Bar -->
+    <div style="margin-top:2.5rem;width:100%;max-width:700px;padding:0 1rem">
+      <style>
+        :root {
+          --ldg-psb-background: rgba(255,255,255,0.97);
+          --ldg-psb-border-radius: 0.42em;
+          --ldg-psb-box-shadow: 0px 24px 54px 0px rgba(0,0,0,0.18);
+          --ldg-psb-padding: 14px;
+          --ldg-psb-input-background: #ffffff;
+          --ldg-psb-button-border-radius: 3.58em;
+          --ldg-psb-color-primary: #B8843A;
+          --ldg-psb-color-primary-lighter: #D4A85A;
+          --ldg-psb-color-primary-darker: #7d6300;
+          --ldg-psb-color-primary-contrast: #ffffff;
+          --ldg-semantic-color-primary: #B8843A;
+          --ldg-semantic-color-primary-lighter: #D4A85A;
+          --ldg-semantic-color-primary-darker: #7d6300;
+          --ldg-semantic-color-primary-contrast: #ffffff;
+          --ldg-component-modal-z-index: 999;
+        }
+        #lodgify-search-bar { width: 100%; }
+      </style>
+      <div
+        id="lodgify-search-bar"
+        data-website-id="646910"
+        data-language-code="en"
+        data-search-page-url='https://laura-abshire.lodgify.com/en/all-properties'
+        data-dates-check-in-label='Check-in'
+        data-dates-check-out-label='Check-out'
+        data-guests-counter-label='Guests'
+        data-guests-input-singular-label='{{NumberOfGuests}} guest'
+        data-guests-input-plural-label='{{NumberOfGuests}} guests'
+        data-location-input-label='Location'
+        data-search-button-label='Search'
+        data-dates-input-min-stay-tooltip-text='{"one":"Minimum {minStay} night","other":"Minimum {minStay} nights"}'
+        data-guests-breakdown-label='Guests'
+        data-adults-label='{"one":"adult","other":"adults"}'
+        data-adults-description='Ages {minAge} or above'
+        data-children-label='{"one":"child","other":"children"}'
+        data-children-description='Ages {minAge}-{maxAge}'
+        data-children-not-allowed-label='Not suitable for children'
+        data-infants-label='{"one":"infant","other":"infants"}'
+        data-infants-description='Under {maxAge}'
+        data-infants-not-allowed-label='Not suitable for infants'
+        data-pets-label='{"one":"pet","other":"pets"}'
+        data-pets-not-allowed-label='Not allowed'
+        data-done-label='Done'
+        data-new-tab="true"
+        data-version="stable"
+        data-has-guests-breakdown
+      ></div>
+      <script src="https://app.lodgify.com/portable-search-bar/stable/renderPortableSearchBar.js" defer></script>
+    </div>
+  </div>
+  <div class="hero-scroll">Discover<div class="hero-scroll-line"></div></div>
+</div>
+
+<!-- FEELING BAR -->
+<div class="feeling">
+  <div class="feeling-item">
+    <div class="feeling-img">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c7df7104-e19f-49ee-93cb-374c86fd092b.jpeg?im_w=720" alt="">
+    </div>
+    <span class="feeling-word">Stillness</span>
+    <span class="feeling-desc">The world slows down here</span>
+  </div>
+  <div class="feeling-item">
+    <div class="feeling-img">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/d4de49b8-02c4-4c56-92a1-c479148182af.jpeg?im_w=1200" alt="">
+    </div>
+    <span class="feeling-word">Intention</span>
+    <span class="feeling-desc">Every detail was chosen for you</span>
+  </div>
+  <div class="feeling-item">
+    <div class="feeling-img">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/84a1a9ff-f947-45f5-bcd5-c4499ca7d012.jpeg?im_w=720" alt="">
+    </div>
+    <span class="feeling-word">Healing</span>
+    <span class="feeling-desc">Let the water do its work</span>
+  </div>
+</div>
+
+<!-- THE PLACE -->
+<section class="place" id="place">
+  <div class="inner">
+    <div class="place-intro reveal">
+      <span class="section-kicker">Rome, Georgia · Floyd County</span>
+      <h2 class="section-title">A natural spring.<br><em>Two ponds. One cottage.</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">Tucked down a private gravel drive, past a glistening pond and fountain, there's a place that most people drive right past and never know exists. The ponds. The spring. The sound of water moving through both. Between the two ponds stands a vine-covered pergola Chris built by hand — with a stream running beneath it and a cascading waterfall he shaped from stone. People arrive stressed and leave changed. We didn't engineer that — the land did. We just built around it.</p>
+    </div>
+    <div class="place-grid">
+      <div class="place-feature tall reveal reveal-delay-1">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/26199ae5-6087-4a9a-ae6d-b37096a8d8e9.jpeg?im_w=1200" alt="The ponds and fountain">
+        <div class="place-caption">
+          <h3>The Ponds & Fountain</h3>
+          <p>The sound that stops you mid-sentence</p>
+        </div>
+      </div>
+      <div class="place-feature wide reveal reveal-delay-2">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c7df7104-e19f-49ee-93cb-374c86fd092b.jpeg?im_w=720" alt="Spring-fed plunge pool">
+        <div class="place-caption">
+          <h3>The Spring-Fed Pool</h3>
+          <p>64°F · crystal clear · flows from the mountain</p>
+        </div>
+      </div>
+      <div class="place-feature square reveal reveal-delay-3">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/0d96a29c-ab54-4cae-ab65-9e5f6b472be1.jpeg?im_w=720" alt="The covered porch">
+        <div class="place-caption">
+          <h3>The Front Porch</h3>
+          <p>Rocking chairs. No agenda. All day.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:2rem;justify-content:center;margin-top:3rem;flex-wrap:wrap" class="reveal">
+      <div style="text-align:center">
+        <span style="font-family:var(--serif);font-size:2.5rem;color:var(--forest);font-weight:300;display:block;line-height:1">★ 5.0</span>
+        <span style="font-family:var(--sans);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Guest Rating</span>
+      </div>
+      <div style="text-align:center">
+        <span style="font-family:var(--serif);font-size:2.5rem;color:var(--forest);font-weight:300;display:block;line-height:1">89</span>
+        <span style="font-family:var(--sans);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Five-Star Reviews</span>
+      </div>
+      <div style="text-align:center">
+        <span style="font-family:var(--serif);font-size:2.5rem;color:var(--forest);font-weight:300;display:block;line-height:1">Top 1%</span>
+        <span style="font-family:var(--sans);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">of All Homes</span>
+      </div>
+      <div style="text-align:center">
+        <span style="font-family:var(--serif);font-size:2.5rem;color:var(--forest);font-weight:300;display:block;line-height:1">10 min</span>
+        <span style="font-family:var(--sans);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">From Downtown Rome</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN STORY -->
+<section class="origin" id="story">
+  <div class="inner">
+    <div class="origin-grid">
+      <div class="origin-images reveal">
+        <div class="origin-img-main">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c1430110-88c4-4521-8614-1daa1d930efa.jpeg?im_w=720" alt="Laura and Chris at Hidden Springs">
+        </div>
+        <div class="origin-img-float">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/db2dca6c-0b51-41b4-9ae5-d01d596c10b6.jpeg?im_w=720" alt="The cottage">
+        </div>
+      </div>
+      <div class="origin-text reveal reveal-delay-2">
+        <span class="section-kicker">How This Place Came to Be</span>
+        <h2 class="section-title">Some places are built.<br><em>This one was called.</em></h2>
+        <div class="rule"></div>
+        <p class="body-text">If you've ever needed a place to exhale, just breathe, you already understand why Hidden Springs exists. We built it because we needed what you're looking for: a place where the noise stops, the water moves, and something in you finally gets to rest.</p>
+        <p class="body-text" style="margin-top:1rem">We were newlyweds at the height of COVID, starting over mid-life, looking for a place to rebuild our lives. We were outbid on property after property, watching houses go for $50,000 over asking. Then a listing in Rome stopped us cold. The house was a wreck. The land was breathtaking. It was going to silent auction that day, cash only. We made some calls, and were blessed enough to get a family member to say yes to helping us invest in this once in a lifetime find. We put in an offer $50,000 above the competition, and they rejected us anyway. Ten days later, the phone rang. The other offer had fallen through. We got the property for only $106,000.</p>
+        <p class="body-text" style="margin-top:1rem">What followed was seven months of building by hand. The house already on the property had to be completely rebuilt from the ground up. Chris worked at Suzuki each day, putting in a full day's work, then each evening, changing clothes, and rebuilding until long after dark, while we lived on the property in a camper. We rebuilt using personal loans, a little money from the sale of Chris's previous house, pulling equity out of our vehicles, our camper, every dollar we had, borrowed from everywhere it could be found.</p>
+        <blockquote class="quote">"Those days were really tough. I was exhausted, but I had to just keep going." — Chris</blockquote>
+        <p class="body-text">When the house was finished, we finally moved in after 7 months living in our camper. We refinanced, rolled all of it into a mortgage, and turned our attention to the property itself.</p>
+        <p class="body-text" style="margin-top:1rem">Hidden Springs Cottage started as an idea — let's build a small cottage and we can rent it out. We'll use the money to restore the property to its original glory. We thought maybe people would want to stay there a few weekends out of the month, enough to cover some of our expenses. But what actually happened was something we didn't expect. Strangers started arriving and calling it magical. A grieving guest sat by the water and said something in her healed that was broken by a heavy loss. Friends met to reunite here. Honeymooners arrived nervous and left glowing. Families came to mark the moments that matter most. The vision expanded. What began as survival became a calling.</p>
+        <p class="body-text" style="margin-top:1rem">We began to explore the spring, which led to the discovery of an intricate water system that once ran through pipes to bring fresh mountain spring water to the surrounding homes. The spring-fed plunge pool, built in the early 1900s, was fed by the same water, and Chris worked to restore this water system as it had originally been designed. The water found its way again.</p>
+        <p class="body-text" style="margin-top:1rem"><em>We never imagined Hidden Springs would become this — but nature has a way of telling its own story. That's exactly why it is.</em></p>
+        <div class="origin-stat-row">
+          <div class="origin-stat">
+            <strong>$106k</strong>
+            <span>Purchase price</span>
+          </div>
+          <div class="origin-stat">
+            <strong>7 months</strong>
+            <span>Living in a camper</span>
+          </div>
+          <div class="origin-stat">
+            <strong>0%</strong>
+            <span>APR · cottage funded by business credit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHRIS -->
+<section class="chris" id="chris" style="padding:0">
+  <div class="inner" style="max-width:100%;padding:0">
+    <div class="chris-grid">
+      <div class="chris-text reveal">
+        <span class="section-kicker">The Man Who Built It</span>
+        <h2 class="section-title">Meet <em>Chris.</em></h2>
+        <div class="rule"></div>
+        <p class="body-text" style="color:rgba(248,244,238,.72)">Chris doesn't describe what he's going to build. He walks a piece of land, goes quiet for a while, and then starts. What emerges is always more than what you imagined.</p>
+        <p class="body-text" style="color:rgba(248,244,238,.72);margin-top:1rem">After a long career at Suzuki right here in Rome, Chris made Hidden Springs his full-time focus. The vine-covered pergola between the two ponds — with its hand-built stream and cascading waterfall. The spring pool garden. The fire pit area. The private dock. Every outdoor space was designed and built by his hands — shaped around the natural features of the land rather than imposed on them. He restored a century-old spring-fed plunge pool back to its original flow. He sees things other people don't.</p>
+        <p class="body-text" style="color:rgba(248,244,238,.72);margin-top:1rem">Hidden Springs is Chris's portfolio. If you've ever looked at a piece of land and imagined something that isn't there yet — he might be exactly who you need.</p>
+        <a class="chris-cta" href="#book">
+          Start a conversation about your outdoor space
+          <span class="chris-cta-arrow">→</span>
+        </a>
+      </div>
+      <div class="chris-photo">
+        <img src="https://res.cloudinary.com/dcgv1poe7/image/upload/f_auto,q_auto/chris_an9zul" alt="Chris building the cottage at Hidden Springs" style="object-position:center 20%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COTTAGE SPACES -->
+<section class="spaces" id="cottage">
+  <div class="inner">
+    <div class="spaces-intro reveal">
+      <span class="section-kicker">Inside the Cottage</span>
+      <h2 class="section-title">Two suites.<br><em>One unforgettable stay.</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">Twenty-foot vaulted ceilings, a woodland mural painted floor to ceiling in the downstairs bedroom, a loft king suite that looks out over the ponds, and enough space for five guests to feel they each have their own world.</p>
+    </div>
+    <div class="spaces-grid">
+      <div class="space-card sc-1 reveal">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/d4de49b8-02c4-4c56-92a1-c479148182af.jpeg?im_w=1200" alt="Living room with vaulted ceilings">
+        <span class="space-label">Living Room</span>
+      </div>
+      <div class="space-card sc-2 reveal reveal-delay-1">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/84a1a9ff-f947-45f5-bcd5-c4499ca7d012.jpeg?im_w=720" alt="Loft King Suite">
+        <span class="space-label">Loft King Suite</span>
+      </div>
+      <div class="space-card sc-3 reveal reveal-delay-2">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/83ce3583-7358-45dd-9c18-170e4485ff3a.jpeg?im_w=720" alt="Master Queen Suite">
+        <span class="space-label">Master Queen Suite</span>
+      </div>
+      <div class="space-card sc-4 reveal">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c7df7104-e19f-49ee-93cb-374c86fd092b.jpeg?im_w=720" alt="Spring-fed pool">
+        <span class="space-label">Spring Pool</span>
+      </div>
+      <div class="space-card sc-5 reveal reveal-delay-1">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/ea7a960e-e7fc-42b0-a255-8f2fd3ee8ab2.jpeg?im_w=720" alt="Hot tub at night">
+        <span class="space-label">Private Hot Tub</span>
+      </div>
+      <div class="space-card sc-6 reveal reveal-delay-2">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/0c74d765-8ed4-4966-b4d6-e9d81d9059b0.jpeg?im_w=720" alt="The ponds and grounds">
+        <span class="space-label">The Grounds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="inner">
+    <div class="packages-intro reveal">
+      <span class="section-kicker">Make It Yours</span>
+      <h2 class="section-title" style="color:var(--cream)">Curated for<br><em style="color:var(--glt)">your moment.</em></h2>
+      <div class="rule"></div>
+      <p class="body-text" style="color:rgba(248,244,238,.65)">Every package is arranged by Laura personally. Tell us what you're celebrating — we'll take care of the rest.</p>
+    </div>
+    <div class="packages-grid reveal">
+      <div class="pkg-card">
+        <span class="pkg-icon">🥂</span>
+        <h3>Romance Package</h3>
+        <p>Chilled wine, premium chocolates, a rose petal trail to the bedroom, and soft candlelight set up on arrival.</p>
+        <span class="pkg-price">$85</span>
+        <a class="pkg-link" href="/packages.html">See all packages →</a>
+      </div>
+      <div class="pkg-card">
+        <span class="pkg-icon">✨</span>
+        <h3>Anniversary Setup</h3>
+        <p>Full room decoration, fresh flowers, champagne on ice, and a personalized sign. For the ones who've earned it.</p>
+        <span class="pkg-price">From $95</span>
+        <a class="pkg-link" href="/packages.html">See all packages →</a>
+      </div>
+      <div class="pkg-card">
+        <span class="pkg-icon">🔥</span>
+        <h3>Campfire Package</h3>
+        <p>Firewood, kindling, s'mores kit, and hot cocoa — everything you need for a perfect night around the fire pit.</p>
+        <span class="pkg-price">$55</span>
+        <a class="pkg-link" href="/packages.html">See all packages →</a>
+      </div>
+      <div class="pkg-card">
+        <span class="pkg-icon">🍳</span>
+        <h3>Farmhouse Breakfast</h3>
+        <p>Home-baked bread and fresh farm eggs waiting on the counter when you arrive. The best first morning.</p>
+        <span class="pkg-price">$19</span>
+        <a class="pkg-link" href="/packages.html">See all packages →</a>
+      </div>
+      <div class="pkg-card">
+        <span class="pkg-icon">🎣</span>
+        <h3>Fishing Package</h3>
+        <p>Rods, tackle, and bait for the private ponds. Catch-and-release. No experience required — just patience.</p>
+        <span class="pkg-price">$45</span>
+        <a class="pkg-link" href="/packages.html">See all packages →</a>
+      </div>
+      <div class="pkg-card">
+        <span class="pkg-icon">🧀</span>
+        <h3>Charcuterie Arrival</h3>
+        <p>A curated board of local cheeses, meats, seasonal fruit, and honeycomb — ready on the counter when you arrive.</p>
+        <span class="pkg-price">From $65</span>
+        <a class="pkg-link" href="/packages.html">See all packages →</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;position:relative" class="reveal">
+      <a href="/packages.html" class="btn-primary" style="background:var(--gold);color:var(--bark)">View All Packages &amp; Select Yours →</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="inner">
+    <div class="reviews-header reveal">
+      <div>
+        <span class="section-kicker">What Guests Say</span>
+        <h2 class="section-title">89 stays.<br><em>89 five-star reviews.</em></h2>
+        <div class="rule"></div>
+      </div>
+      <div class="rating-block">
+        <span class="rating-num">5.0</span>
+        <div class="rating-stars">★★★★★</div>
+        <span class="rating-count">Guest Favorite · Top 1%</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card review-featured reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The ponds, the running water, the front porch — we couldn't believe how serene it was. We sat outside the entire first morning just listening. By the end of the weekend we were already trying to figure out when we could come back."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:var(--flt)">J</div>
+          <div>
+            <div class="review-name" style="color:var(--cream)">First Guests · Hidden Springs</div>
+            <div class="review-when">The very first Airbnb review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This place stopped us mid-conversation multiple times. The spring pool is completely real — ice cold, crystal clear, and more beautiful than the photos. Laura thought of every single thing. We're coming back for our anniversary."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:var(--gold)">A</div>
+          <div>
+            <div class="review-name">Amanda & Derek</div>
+            <div class="review-when">Stayed March 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We've stayed at a lot of Airbnbs. This is genuinely different. You can feel that the people who built this actually love it. The loft, the porch, the sound of the water at night — we didn't want to leave."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:var(--forest)">R</div>
+          <div>
+            <div class="review-name">Rachel & Marcus</div>
+            <div class="review-when">Stayed January 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" class="reveal">
+      <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" class="btn-primary">Read All 89 Reviews on Airbnb</a>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="journal" id="journal">
+  <div class="inner">
+    <div class="journal-header reveal">
+      <div>
+        <span class="section-kicker">The Hidden Springs Journal</span>
+        <h2 class="section-title">From the cottage,<br><em>with love.</em></h2>
+        <div class="rule"></div>
+      </div>
+      <a href="#" class="journal-link">All Stories →</a>
+    </div>
+    <div class="journal-grid">
+      <div class="journal-card reveal">
+        <div class="journal-img">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/aa155440-f43e-41d5-8814-23a71e2e4190.jpeg?im_w=720" alt="Spring pool garden build">
+        </div>
+        <div class="journal-body">
+          <span class="journal-tag">Project Build</span>
+          <h3>The Spring Pool Garden: <em>A Before & After</em></h3>
+          <p>Cedar pergola, heavy timber beams, a curated shade garden — and the spring that was already there. The full transformation story.</p>
+          <div class="journal-footer">
+            <span class="journal-date">March 2025</span>
+            <a href="#" class="journal-read">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="journal-card reveal reveal-delay-1">
+        <div class="journal-img">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/db2dca6c-0b51-41b4-9ae5-d01d596c10b6.jpeg?im_w=720" alt="Couple at Hidden Springs">
+        </div>
+        <div class="journal-body">
+          <span class="journal-tag">Guest Story</span>
+          <h3>The Hard Way, Then the <em>Smarter Way</em></h3>
+          <p>We built the house with $40k, personal loans, and borrowed-from-everything grit. The cottage we built using 0% business credit. Here's what we learned from both — and what we'd tell anyone starting from scratch.</p>
+          <div class="journal-footer">
+            <span class="journal-date">February 2025</span>
+            <a href="#" class="journal-read">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="journal-card reveal reveal-delay-2">
+        <div class="journal-img">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/0d96a29c-ab54-4cae-ab65-9e5f6b472be1.jpeg?im_w=720" alt="Hosting life">
+        </div>
+        <div class="journal-body">
+          <span class="journal-tag">Hosting Life</span>
+          <h3>We Lived in a Camper for <em>Seven Months.</em></h3>
+          <p>Newlyweds. Sam was six. Chris came home from his day job every night and built until after dark. We borrowed from everything we had. And at the end of it, we had something strangers called magical. The real story.</p>
+          <div class="journal-footer">
+            <span class="journal-date">January 2025</span>
+            <a href="#" class="journal-read">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDIT BRIDGE -->
+<div class="bridge" id="credit">
+  <div class="bridge-inner">
+    <div class="bridge-text reveal">
+      <span class="section-kicker">The Strategy Behind the Dream</span>
+      <h2 class="section-title">We built this on<br><em>0% business credit.</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">We built the main house the hard way — $40k cash, personal loans, income sacrifice, borrowed from everywhere. After we refinanced and moved in, we turned to the cottage. That's where we got smarter. Strategic 0% introductory APR business credit funded this entire build — the same approach Laura teaches through Credit Dusters.</p>
+      <p class="body-text" style="margin-top:1rem">The lesson isn't that credit makes it easy. It's that knowing how to use it strategically is the difference between being broke after you build something and still having runway to make it great. Guests frequently ask us for our building plans for the cottage and express interest in how they can duplicate this to create revenue for their own families. The full story — both the hard way and the smarter way — is waiting.</p>
+      <span class="bridge-stat">$106k</span>
+      <span class="bridge-stat-label">Total property purchase · auction price · cash offer</span>
+      <div class="bridge-cta-row">
+        <a href="#" class="btn-bark">Read the Full Story</a>
+        <a href="https://creditdusters.com" target="_blank" rel="noopener" class="btn-outline-bark">Visit Credit Dusters</a>
+      </div>
+    </div>
+    <div class="bridge-cards reveal reveal-delay-2">
+      <div class="bridge-card">
+        <span class="bridge-card-icon">🏗️</span>
+        <div>
+          <h4>The Build Story</h4>
+          <p>How a $106,000 auction property became a 5-star retreat — using 0% intro APR business credit cards as the primary funding vehicle.</p>
+        </div>
+      </div>
+      <div class="bridge-card">
+        <span class="bridge-card-icon">📐</span>
+        <div>
+          <h4>The Cottage Plans</h4>
+          <p>Six people have asked for our plans. We're putting together a package — architectural drawings, material lists, lessons learned. Join the waitlist.</p>
+        </div>
+      </div>
+      <div class="bridge-card">
+        <span class="bridge-card-icon">🎯</span>
+        <div>
+          <h4>Credit Dusters</h4>
+          <p>Laura's business credit strategy and coaching program. The same principles that funded Hidden Springs — taught to clients nationwide.</p>
+        </div>
+      </div>
+      <div class="bridge-card">
+        <span class="bridge-card-icon">🌿</span>
+        <div>
+          <h4>Chris's Outdoor Design</h4>
+          <p>Hidden Springs is Chris's portfolio. If you have land and a vision for what it could become, he'd love to hear about it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROME GUIDE -->
+<section class="rome" id="rome">
+  <div class="inner">
+    <div class="rome-intro reveal">
+      <span class="section-kicker">Explore the Area</span>
+      <h2 class="section-title">Rome, Georgia<br><em>is worth the trip itself.</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">Ten minutes from downtown Rome and fifteen from the Ridge & Valley countryside. Here's what we love — from the places we eat to the trails we hike.</p>
+    </div>
+    <div class="rome-grid">
+      <div class="rome-card reveal">
+        <span class="rome-icon">🍽️</span>
+        <h3>Harvest Moon Cafe</h3>
+        <p>Farm-to-table, local ingredients, romantic atmosphere. Ask for a window table. This is the dinner you'll talk about on the drive home.</p>
+        <span class="rome-dist">~7 miles</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-1">
+        <span class="rome-icon">🍺</span>
+        <h3>Noble Arts Brewing</h3>
+        <p>Rotating craft taps and a beautiful outdoor patio. Dog-friendly, relaxed, and genuinely local. Go on a Friday evening.</p>
+        <span class="rome-dist">~7 miles</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-2">
+        <span class="rome-icon">⛳</span>
+        <h3>Barnsley Resort</h3>
+        <p>Golf, spa, and fine dining on historic Georgia grounds. Worth the splurge for anniversaries — call ahead for reservations.</p>
+        <span class="rome-dist">~8 miles</span>
+      </div>
+      <div class="rome-card reveal">
+        <span class="rome-icon">🥾</span>
+        <h3>Johns Mountain Overlook</h3>
+        <p>A moderate hike with panoramic ridge views. Bring a picnic for the summit. Best in fall when the valley turns gold below you.</p>
+        <span class="rome-dist">~22 miles</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-1">
+        <span class="rome-icon">🎨</span>
+        <h3>Rome First Fridays</h3>
+        <p>Monthly gallery walks, live music, and local art along Broad Street. Check in on a Friday and start your weekend downtown.</p>
+        <span class="rome-dist">Monthly event</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-2">
+        <span class="rome-icon">🌲</span>
+        <h3>Berry College Trails</h3>
+        <p>27,000 open acres on one of the most beautiful campuses in America. Wildlife everywhere. Free to walk. Otherworldly in autumn.</p>
+        <span class="rome-dist">~8 miles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK DIRECT -->
+<section class="book" id="book">
+  <div class="book-grid">
+    <div class="reveal">
+      <span class="section-kicker">Reserve Direct</span>
+      <h2 class="section-title">Book without<br><em>the middleman.</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">When you book directly with us, you book with Laura. No platform fees, no scripts, no middleman. Just a couple who built this place for exactly the kind of moment you're planning.</p>
+      <ul class="perks">
+        <li>No Airbnb service fees — you keep that money</li>
+        <li>Direct access to Laura — 100% response rate, responds within the hour</li>
+        <li>Custom packages arranged before you arrive</li>
+        <li>Flexible add-ons — romance, fireside, fishing, charcuterie, farmhouse breakfast</li>
+        <li>Anniversary and birthday triggers — we'll remember next year too</li>
+        <li>First access to new packages, seasonal offers, and improvements</li>
+      </ul>
+      <div style="margin-top:2rem">
+        <a href="/packages.html" style="display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--glt);border-bottom:1px solid rgba(212,168,90,.35);padding-bottom:3px;transition:color .2s">Browse packages &amp; select yours →</a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="book-card">
+        <div class="book-card-head">
+          <h3>Check Availability</h3>
+          <p>Select your dates to see pricing and book directly.</p>
+        </div>
+        <!-- Lodgify Book Now Box -->
+        <style>
+          :root {
+            --ldg-bnb-background: #ffffff;
+            --ldg-bnb-border-radius: 0.42em;
+            --ldg-bnb-box-shadow: none;
+            --ldg-bnb-padding: 14px;
+            --ldg-bnb-input-background: #ffffff;
+            --ldg-bnb-button-border-radius: 3.58em;
+            --ldg-bnb-color-primary: #B8843A;
+            --ldg-bnb-color-primary-lighter:#D4A85A;
+            --ldg-bnb-color-primary-darker: #7d6300;
+            --ldg-bnb-color-primary-contrast: #ffffff;
+            --ldg-component-calendar-cell-selection-bg-color: #B8843A;
+            --ldg-component-calendar-cell-selection-color: #ffffff;
+            --ldg-component-calendar-cell-selected-bg-color: #D4A85A;
+            --ldg-component-calendar-cell-selected-color: #ffffff;
+            --ldg-bnb-font-family: inherit;
+          }
+          #lodgify-book-now-box { width: 100%; }
+        </style>
+        <div
+          id="lodgify-book-now-box"
+          data-rental-id="788153"
+          data-website-id="646910"
+          data-slug="laura-abshire"
+          data-language-code="en"
+          data-new-tab="true"
+          data-version="stable"
+          data-has-guests-breakdown
+          data-check-in-label='Check-in'
+          data-check-out-label='Check-out'
+          data-guests-label='Guests'
+          data-guests-singular-label='{{NumberOfGuests}} guest'
+          data-guests-plural-label='{{NumberOfGuests}} guests'
+          data-location-input-label='Location'
+          data-total-price-label='Total price:'
+          data-select-dates-to-see-price-label='Select dates to see total price'
+          data-minimum-price-per-night-first-label='From'
+          data-minimum-price-per-night-second-label='per night'
+          data-book-button-label='Book Now'
+          data-guests-breakdown-label='Guests'
+          data-adults-label='{"one":"adult","other":"adults"}'
+          data-adults-description='Ages {minAge} or above'
+          data-children-label='{"one":"child","other":"children"}'
+          data-children-description='Ages {minAge}-{maxAge}'
+          data-children-not-allowed-label='Not suitable for children'
+          data-infants-label='{"one":"infant","other":"infants"}'
+          data-infants-description='Under {maxAge}'
+          data-infants-not-allowed-label='Not suitable for infants'
+          data-pets-label='{"one":"pet","other":"pets"}'
+          data-pets-not-allowed-label='Not allowed'
+          data-done-label='Done'
+        ></div>
+        <script src="https://app.lodgify.com/book-now-box/stable/renderBookNowBox.js" defer></script>
+        <p class="form-note" style="margin-top:1rem">Must be 21+ · No pets · No parties · No smoking indoors</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="footer-brand">Hidden Springs Cottage</a>
+        <p class="footer-brand-text">A natural spring retreat in Rome, Georgia. Built by hand, funded by intention, made for couples celebrating something real. ★ 5.0 · 89 reviews · Superhost · Top 1% of homes.</p>
+        <div style="display:flex;gap:.8rem;margin-top:1.4rem;flex-wrap:wrap">
+          <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Airbnb Listing</a>
+          <a href="#" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Instagram</a>
+          <a href="#" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>The Property</h4>
+        <ul>
+          <li><a href="#place">The Place</a></li>
+          <li><a href="#cottage">Inside the Cottage</a></li>
+          <li><a href="/packages.html">Packages</a></li>
+          <li><a href="#reviews">Guest Reviews</a></li>
+          <li><a href="#rome">Rome Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Story</h4>
+        <ul>
+          <li><a href="#story">How It Began</a></li>
+          <li><a href="#chris">Meet Chris</a></li>
+          <li><a href="#journal">The Journal</a></li>
+          <li><a href="#credit">The Credit Strategy</a></li>
+          <li><a href="#">What's Next</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Book & Connect</h4>
+        <ul>
+          <li><a href="#book">Book Direct</a></li>
+          <li><a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener">Book on Airbnb</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#85ede0e9e9eac5edece1e1e0ebf6f5f7ecebe2f6e6eaf1f1e4e2e0abe6eae8">Email Laura</a></li>
+          <li><a href="https://creditdusters.com" target="_blank" rel="noopener">Credit Dusters</a></li>
+          <li><a href="#">Cottage Plans Waitlist</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Hidden Springs Cottage · Rome, Georgia · Built by hand. Funded by intention. Made for the moment you need most.</p>
+      <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" class="footer-airbnb">Also listed on Airbnb ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Reveal all elements immediately on load as safety net
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }, 100);
+});
+
+// NAV
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// SCROLL REVEAL
+// Trigger reveals - works on both file:// and https://
+function revealAll() {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+// Try intersection observer first, fall back to immediate reveal
+if ('IntersectionObserver' in window && location.protocol !== 'file:') {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  // Fallback: reveal everything after 500ms in case observer misses
+  setTimeout(revealAll, 500);
+} else {
+  revealAll();
+}
+
+// BOOKING
+function handleBook() {
+  const ci = document.getElementById('checkin').value;
+  const co = document.getElementById('checkout').value;
+  if(!ci || !co) { showToast('Please select your check-in and check-out dates.'); return; }
+  showToast('✓ Request sent! Laura will be in touch within the hour.');
+}
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
