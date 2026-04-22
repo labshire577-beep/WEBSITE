@@ -827,11 +827,11 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo">Hidden <em>Springs</em></a>
+  <a href="/" class="nav-logo">Hidden <em>Springs</em></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#place">The Place</a></li>
     <li><a href="#story">Our Story</a></li>
-    <li><a href="#packages">Packages</a></li>
+    <li><a href="/packages">Packages</a></li>
     <li><a href="#journal">Journal</a></li>
     <li><a href="#rome">Rome Guide</a></li>
     <li><a href="#book" class="nav-book">Book Direct</a></li>
@@ -1049,7 +1049,7 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
         </a>
       </div>
       <div class="chris-photo">
-        <img src="https://res.cloudinary.com/dcgv1poe7/image/upload/f_auto,q_auto/chris_an9zul" alt="Chris building the cottage at Hidden Springs" style="object-position:center 20%">
+        <img src="/chris.jpg" alt="Chris building Hidden Springs Cottage" style="object-position:center 20%">
       </div>
     </div>
   </div>
@@ -1065,28 +1065,29 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
       <p class="body-text">Twenty-foot vaulted ceilings, a woodland mural painted floor to ceiling in the downstairs bedroom, a loft king suite that looks out over the ponds, and enough space for five guests to feel they each have their own world.</p>
     </div>
     <div class="spaces-grid">
+      <!-- sc-1: large left, sc-2: tall center spanning rows 1+2, sc-3: top right, sc-4+5: bottom left, sc-6: bottom right -->
       <div class="space-card sc-1 reveal">
-        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/d4de49b8-02c4-4c56-92a1-c479148182af.jpeg?im_w=1200" alt="Living room with vaulted ceilings">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/d4de49b8-02c4-4c56-92a1-c479148182af.jpeg?im_w=1200" alt="Living room with 20-foot vaulted ceilings">
         <span class="space-label">Living Room</span>
       </div>
       <div class="space-card sc-2 reveal reveal-delay-1">
-        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/84a1a9ff-f947-45f5-bcd5-c4499ca7d012.jpeg?im_w=720" alt="Loft King Suite">
-        <span class="space-label">Loft King Suite</span>
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/84a1a9ff-f947-45f5-bcd5-c4499ca7d012.jpeg?im_w=720" alt="Bedroom 2 — Loft King Suite with floral wallpaper">
+        <span class="space-label">Bedroom 2 · Loft King</span>
       </div>
       <div class="space-card sc-3 reveal reveal-delay-2">
-        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/83ce3583-7358-45dd-9c18-170e4485ff3a.jpeg?im_w=720" alt="Master Queen Suite">
-        <span class="space-label">Master Queen Suite</span>
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/83ce3583-7358-45dd-9c18-170e4485ff3a.jpeg?im_w=720" alt="Bedroom 1 — Queen bed with woodland mural">
+        <span class="space-label">Bedroom 1 · Queen</span>
       </div>
       <div class="space-card sc-4 reveal">
-        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c7df7104-e19f-49ee-93cb-374c86fd092b.jpeg?im_w=720" alt="Spring-fed pool">
-        <span class="space-label">Spring Pool</span>
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c7df7104-e19f-49ee-93cb-374c86fd092b.jpeg?im_w=720" alt="Spring-fed plunge pool">
+        <span class="space-label">Spring-Fed Pool</span>
       </div>
       <div class="space-card sc-5 reveal reveal-delay-1">
-        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/ea7a960e-e7fc-42b0-a255-8f2fd3ee8ab2.jpeg?im_w=720" alt="Hot tub at night">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/ea7a960e-e7fc-42b0-a255-8f2fd3ee8ab2.jpeg?im_w=720" alt="Private hot tub at night">
         <span class="space-label">Private Hot Tub</span>
       </div>
       <div class="space-card sc-6 reveal reveal-delay-2">
-        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/0c74d765-8ed4-4966-b4d6-e9d81d9059b0.jpeg?im_w=720" alt="The ponds and grounds">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/0c74d765-8ed4-4966-b4d6-e9d81d9059b0.jpeg?im_w=720" alt="The ponds and grounds at Hidden Springs">
         <span class="space-label">The Grounds</span>
       </div>
     </div>
@@ -1094,16 +1095,59 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
 </section>
 
 <!-- PACKAGES -->
-<section class="packages-section" id="packages">
-  <div class="inner">
+<section class="packages" id="packages">
+  <div class="inner" style="position:relative;z-index:1">
     <div class="packages-intro reveal">
-      <span class="section-kicker">Curated Add-Ons</span>
-      <h2 class="section-title">Everything set up<br><em>before you walk in.</em></h2>
+      <span class="section-kicker" style="color:rgba(212,168,90,.8)">Curated Add-Ons</span>
+      <h2 class="section-title" style="color:var(--cream)">Everything set up<br><em style="color:var(--glt)">before you walk in.</em></h2>
       <div class="rule"></div>
-      <p class="body-text">Not a gift basket from a shelf. Each one is arranged personally by Laura or Chris so it's waiting exactly as described the moment you arrive.</p>
+      <p class="body-text" style="color:rgba(248,244,238,.65);max-width:520px;margin:0 auto 2.5rem">Not a gift basket from a shelf. Each one is arranged personally by Laura or Chris so it's waiting exactly as described the moment you arrive.</p>
     </div>
-
-    <div class="pkg-list">
+    <!-- Package Preview Grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(248,244,238,.08);border:1px solid rgba(248,244,238,.08);border-radius:2px;overflow:hidden;margin-bottom:2.5rem" class="reveal">
+      <div style="padding:2rem 1.6rem;background:rgba(15,24,16,.5)">
+        <span style="font-size:1.5rem;display:block;margin-bottom:.8rem">🥂</span>
+        <div style="font-family:var(--serif);font-size:1.15rem;color:var(--cream);font-style:italic;margin-bottom:.3rem">Romance Package</div>
+        <div style="font-family:var(--sans);font-size:.68rem;color:var(--glt);letter-spacing:.08em">$85</div>
+      </div>
+      <div style="padding:2rem 1.6rem;background:rgba(15,24,16,.5)">
+        <span style="font-size:1.5rem;display:block;margin-bottom:.8rem">✨</span>
+        <div style="font-family:var(--serif);font-size:1.15rem;color:var(--cream);font-style:italic;margin-bottom:.3rem">Anniversary Setup</div>
+        <div style="font-family:var(--sans);font-size:.68rem;color:var(--glt);letter-spacing:.08em">From $95</div>
+      </div>
+      <div style="padding:2rem 1.6rem;background:rgba(15,24,16,.5)">
+        <span style="font-size:1.5rem;display:block;margin-bottom:.8rem">🎂</span>
+        <div style="font-family:var(--serif);font-size:1.15rem;color:var(--cream);font-style:italic;margin-bottom:.3rem">Birthday Setup</div>
+        <div style="font-family:var(--sans);font-size:.68rem;color:var(--glt);letter-spacing:.08em">From $55</div>
+      </div>
+      <div style="padding:2rem 1.6rem;background:rgba(15,24,16,.5)">
+        <span style="font-size:1.5rem;display:block;margin-bottom:.8rem">🧀</span>
+        <div style="font-family:var(--serif);font-size:1.15rem;color:var(--cream);font-style:italic;margin-bottom:.3rem">Charcuterie Arrival</div>
+        <div style="font-family:var(--sans);font-size:.68rem;color:var(--glt);letter-spacing:.08em">From $65</div>
+      </div>
+      <div style="padding:2rem 1.6rem;background:rgba(15,24,16,.5)">
+        <span style="font-size:1.5rem;display:block;margin-bottom:.8rem">🔥</span>
+        <div style="font-family:var(--serif);font-size:1.15rem;color:var(--cream);font-style:italic;margin-bottom:.3rem">Campfire Package</div>
+        <div style="font-family:var(--sans);font-size:.68rem;color:var(--glt);letter-spacing:.08em">$55</div>
+      </div>
+      <div style="padding:2rem 1.6rem;background:rgba(15,24,16,.5)">
+        <span style="font-size:1.5rem;display:block;margin-bottom:.8rem">🎣</span>
+        <div style="font-family:var(--serif);font-size:1.15rem;color:var(--cream);font-style:italic;margin-bottom:.3rem">Fishing Package</div>
+        <div style="font-family:var(--sans);font-size:.68rem;color:var(--glt);letter-spacing:.08em">$45</div>
+      </div>
+      <div style="padding:2rem 1.6rem;background:rgba(15,24,16,.5)">
+        <span style="font-size:1.5rem;display:block;margin-bottom:.8rem">🍳</span>
+        <div style="font-family:var(--serif);font-size:1.15rem;color:var(--cream);font-style:italic;margin-bottom:.3rem">Farmhouse Breakfast</div>
+        <div style="font-family:var(--sans);font-size:.68rem;color:var(--glt);letter-spacing:.08em">$19</div>
+      </div>
+    </div>
+    <div style="text-align:center" class="reveal">
+      <a href="/packages" class="btn-primary" style="background:var(--gold);color:var(--bark);display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.9rem 2.5rem;border-radius:1px">View All Packages &amp; Select Yours →</a>
+      <p style="font-family:var(--sans);font-size:.72rem;color:rgba(248,244,238,.38);margin-top:1rem;letter-spacing:.06em">Click to select, email opens automatically — Laura invoices through your booking platform</p>
+    </div>
+  </div>
+</section>
+<!-- old inline packages removed --><div style="display:none"><div class="pkg-list-removed">
 
       <!-- ROMANCE -->
       <div class="pkg-card reveal reveal-delay-1" data-name="The Romance Package" data-price="85" onclick="toggleCard(this)">
@@ -1289,83 +1333,7 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
     </div>
   </div>
 </section>
-
-<!-- HOW TO ORDER -->
-<section class="order-section">
-  <div class="inner">
-    <div class="order-grid reveal">
-      <div class="order-text">
-        <span class="section-kicker">How to Add a Package</span>
-        <h2 class="section-title">Select, send,<br><em>done.</em></h2>
-        <div class="rule"></div>
-        <p class="body-text">No separate checkout, no third-party apps. Click the packages you want, hit send, and your email opens with everything already written out.</p>
-        <ol class="order-steps">
-          <li class="order-step">
-            <span class="order-step-num">1</span>
-            <div class="order-step-text">
-              <h4>Click to Select Your Packages</h4>
-              <p>Each card is a tap. Select as many as you'd like — a running total appears at the bottom of the screen as you go.</p>
-            </div>
-          </li>
-          <li class="order-step">
-            <span class="order-step-num">2</span>
-            <div class="order-step-text">
-              <h4>Hit "Send My Selections"</h4>
-              <p>Your email app opens with a pre-written message listing exactly what you chose. Add your name, hit send — that's it.</p>
-            </div>
-          </li>
-          <li class="order-step">
-            <span class="order-step-num">3</span>
-            <div class="order-step-text">
-              <h4>Laura Invoices Through Your Platform</h4>
-              <p>She'll send payment through Airbnb, VRBO, or direct — whatever you booked on. Everything will be ready when you walk in.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <div class="order-card">
-        <span class="order-card-label">A note from your host</span>
-        <h3>"Tell us what you're celebrating."</h3>
-        <p>I arrange every package personally. If you have something in mind that isn't listed — a proposal, a specific milestone, something completely custom — just reach out. If it's possible to pull off before your arrival, we will.</p>
-        <div class="order-signature">
-          <div class="order-sig-photo">
-            <img src="https://res.cloudinary.com/dcgv1poe7/image/upload/f_auto,q_auto/chris_an9zul" alt="Laura — Hidden Springs Cottage">
-          </div>
-          <div>
-            <span class="order-sig-name">Laura</span>
-            <span class="order-sig-role">Host · Hidden Springs Cottage</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BACK CTA -->
-<div class="back-cta">
-  <div class="back-cta-inner reveal">
-    <h3>Ready to book your stay?</h3>
-    <p>Book direct for the best rate, or find us on Airbnb and VRBO. Packages are available regardless of where you book.</p>
-    <div class="back-cta-btns">
-      <a href="#book" class="btn-primary">Book Direct</a>
-      <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" class="btn-ghost">Book on Airbnb</a>
-    </div>
-  </div>
-</div>
-
-<!-- STICKY ORDER BAR -->
-<div class="order-bar" id="orderBar">
-  <div class="order-bar-left">
-    <span class="order-bar-count" id="orderCount">0 packages selected</span>
-    <span class="order-bar-items" id="orderItems"></span>
-  </div>
-  <input class="order-bar-name" id="guestName" type="text" placeholder="Your name (optional)">
-  <div class="order-bar-total" id="orderTotal"><sup>$</sup>0</div>
-  <button class="order-bar-btn" id="orderBtn" onclick="sendOrder()">Send My Selections →</button>
-</div>
-
-<!-- CONFIRMATION FLASH -->
-<div class="confirm-flash" id="confirmFlash">✓ Opening your email — we'll be in touch soon!</div>
+</div><!-- end old inline packages removed -->
 
 <!-- REVIEWS -->
 <section class="reviews" id="reviews">
@@ -1373,7 +1341,7 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
     <div class="reviews-header reveal">
       <div>
         <span class="section-kicker">What Guests Say</span>
-        <h2 class="section-title">89 stays.<br><em>89 five-star reviews.</em></h2>
+        <h2 class="section-title">93 stays.<br><em>93 five-star reviews.</em></h2>
         <div class="rule"></div>
       </div>
       <div class="rating-block">
@@ -1418,7 +1386,7 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
       </div>
     </div>
     <div style="text-align:center;margin-top:2.5rem" class="reveal">
-      <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" class="btn-primary">Read All 89 Reviews on Airbnb</a>
+      <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" class="btn-primary">Read All 93 Reviews on Airbnb</a>
     </div>
   </div>
 </section>
@@ -1673,11 +1641,11 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
     <div class="footer-grid">
       <div>
         <a href="#" class="footer-brand">Hidden Springs Cottage</a>
-        <p class="footer-brand-text">A natural spring retreat in Rome, Georgia. Built by hand, funded by intention, made for couples celebrating something real. ★ 5.0 · 89 reviews · Superhost · Top 1% of homes.</p>
+        <p class="footer-brand-text">A natural spring retreat in Rome, Georgia. Built by hand, funded by intention, made for couples celebrating something real. ★ 5.0 · 93 reviews · Superhost · Top 1% of homes.</p>
         <div style="display:flex;gap:.8rem;margin-top:1.4rem;flex-wrap:wrap">
           <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Airbnb Listing</a>
-          <a href="#" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Instagram</a>
-          <a href="#" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Facebook</a>
+          <a href="https://www.instagram.com/hiddenspringscottage" target="_blank" rel="noopener" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Instagram</a>
+          <a href="https://www.facebook.com/hiddenspringscottage" target="_blank" rel="noopener" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,238,.38);border:1px solid rgba(248,244,238,.15);padding:.38rem .8rem;border-radius:1px">Facebook</a>
         </div>
       </div>
       <div class="footer-col">
@@ -1685,7 +1653,7 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
         <ul>
           <li><a href="#place">The Place</a></li>
           <li><a href="#cottage">Inside the Cottage</a></li>
-          <li><a href="#packages">Packages</a></li>
+          <li><a href="/packages">Packages</a></li>
           <li><a href="#reviews">Guest Reviews</a></li>
           <li><a href="#rome">Rome Guide</a></li>
         </ul>
@@ -1697,7 +1665,6 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
           <li><a href="#chris">Meet Chris</a></li>
           <li><a href="#journal">The Journal</a></li>
           <li><a href="#credit">The Credit Strategy</a></li>
-          <li><a href="#">What's Next</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1705,14 +1672,13 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
         <ul>
           <li><a href="#book">Book Direct</a></li>
           <li><a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener">Book on Airbnb</a></li>
-          <li><a href="/cdn-cgi/l/email-protection#85ede0e9e9eac5edece1e1e0ebf6f5f7ecebe2f6e6eaf1f1e4e2e0abe6eae8">Email Laura</a></li>
+          <li><a href="mailto:labshire577@gmail.com">Email Laura</a></li>
           <li><a href="https://creditdusters.com" target="_blank" rel="noopener">Credit Dusters</a></li>
-          <li><a href="#">Cottage Plans Waitlist</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2025 Hidden Springs Cottage · Rome, Georgia · Built by hand. Funded by intention. Made for the moment you need most.</p>
+      <p>© 2025–2026 Hidden Springs Cottage · Rome, Georgia · Built by hand. Funded by intention. Made for the moment you need most.</p>
       <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener" class="footer-airbnb">Also listed on Airbnb ↗</a>
     </div>
   </div>
@@ -1744,84 +1710,11 @@ document.querySelectorAll('.nav-links a').forEach(a => {
 
 // SCROLL REVEAL
 
-// ── PACKAGE SELECTION (from packages.html)
+// ── PACKAGE SELECTION (now on /packages page — functions kept for compatibility)
 const selected = new Set();
-
-function toggleCard(card) {
-  const name = card.dataset.name;
-  if (selected.has(name)) {
-    selected.delete(name);
-    card.classList.remove('selected');
-  } else {
-    selected.add(name);
-    card.classList.add('selected');
-  }
-  updateBar();
-}
-
-function updateBar() {
-  const bar = document.getElementById('orderBar');
-  const countEl = document.getElementById('orderCount');
-  const itemsEl = document.getElementById('orderItems');
-  const totalEl = document.getElementById('orderTotal');
-
-  const cards = document.querySelectorAll('.pkg-card');
-  let total = 0;
-  const names = [];
-
-  cards.forEach(card => {
-    if (selected.has(card.dataset.name)) {
-      total += parseInt(card.dataset.price);
-      names.push(card.dataset.name);
-    }
-  });
-
-  const count = names.length;
-  countEl.textContent = count === 0 ? '0 packages selected'
-    : count === 1 ? '1 package selected'
-    : `${count} packages selected`;
-  itemsEl.textContent = names.join(' · ');
-  totalEl.innerHTML = `<sup>$</sup>${total}`;
-
-  if (count > 0) {
-    bar.classList.add('visible');
-    document.body.style.paddingBottom = '80px';
-  } else {
-    bar.classList.remove('visible');
-    document.body.style.paddingBottom = '0';
-  }
-}
-
-function sendOrder() {
-  if (selected.size === 0) return;
-
-  const cards = document.querySelectorAll('.pkg-card');
-  const lines = [];
-  let total = 0;
-
-  cards.forEach(card => {
-    if (selected.has(card.dataset.name)) {
-      const price = parseInt(card.dataset.price);
-      total += price;
-      lines.push(`  • ${card.dataset.name} — $${price}`);
-    }
-  });
-
-  const guestName = document.getElementById('guestName').value.trim();
-  const greeting = guestName ? `Hi Laura,\n\nThis is ${guestName}.` : 'Hi Laura,';
-
-  const subject = encodeURIComponent('Package Request — Hidden Springs Cottage');
-  const body = encodeURIComponent(
-    `${greeting}\n\nI'd like to add the following package(s) to my upcoming stay:\n\n${lines.join('\n')}\n\nEstimated total: $${total}\n\nPlease send the invoice when ready. Thank you!`
-  );
-
-  const email = 'labshire577@gmail.com';
-  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-
-  const flash = document.getElementById('confirmFlash');
-  flash.classList.add('show');
-  setTimeout(() => flash.classList.remove('show'), 4000);
-}
+function toggleCard(card) {}
+function updateBar() {}
+function sendOrder() {}
 // Trigger reveals - works on both file:// and https://
 function revealAll() {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
