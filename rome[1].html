@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Rome, Georgia — Hidden Springs Cottage</title>
+<meta name="description" content="Our personal guide to Rome, Georgia — the restaurants, trails, resorts, and local spots we love. Ten minutes from your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --forest:#1E3022;--forest2:#2D4A30;--flt:#4A7A52;--fltlt:#6B9970;
+  --gold:#B8843A;--glt:#D4A85A;
+  --cream:#F8F4EE;--warm:#FDFAF6;--white:#FFFFFF;
+  --bark:#2E1A0E;
+  --txt:#18140F;--mid:#3D3328;--muted:#7A7068;
+  --bdr:rgba(70,55,40,0.12);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+  --body:'Lora',serif;
+}
+body{font-family:var(--body);background:var(--cream);color:var(--txt);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(30,48,34,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.07);transition:padding .3s,box-shadow .3s}
+nav.scrolled{padding:.85rem 3rem;background:rgba(30,48,34,0.98);box-shadow:0 2px 24px rgba(0,0,0,.2)}
+.nav-logo{font-family:var(--serif);font-size:1.15rem;font-weight:400;letter-spacing:.06em;color:var(--cream)}
+.nav-logo em{font-style:italic;color:var(--glt)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,244,238,.7);transition:color .2s}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a.active{color:var(--glt)}
+.nav-book{background:var(--gold)!important;color:var(--bark)!important;padding:.42rem 1.2rem;border-radius:1px;font-weight:600!important;letter-spacing:.14em!important;transition:background .2s!important}
+.nav-book:hover{background:var(--glt)!important}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:22px;height:1px;background:var(--cream);transition:.3s}
+
+/* HERO */
+.page-hero{position:relative;height:55vh;min-height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,20,12,.42) 0%,rgba(8,16,10,.8) 100%)}
+.page-hero-content{position:relative;z-index:1;text-align:center;padding:0 2rem;max-width:640px}
+.page-hero-eyebrow{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(212,168,90,.85);margin-bottom:1.2rem;display:flex;align-items:center;justify-content:center;gap:1rem}
+.page-hero-eyebrow::before,.page-hero-eyebrow::after{content:'';display:block;width:32px;height:1px;background:rgba(212,168,90,.4)}
+.page-hero h1{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:300;color:var(--cream);line-height:1.02;margin-bottom:.8rem}
+.page-hero h1 em{display:block;font-style:italic;color:var(--glt)}
+.page-hero-sub{font-family:var(--body);font-style:italic;font-size:1rem;color:rgba(248,244,238,.65);line-height:1.8}
+
+/* INTRO */
+.rome-intro{background:var(--forest);padding:4rem 2rem;text-align:center}
+.rome-intro-inner{max-width:640px;margin:0 auto}
+.rome-intro p{font-family:var(--body);font-size:1.05rem;color:rgba(248,244,238,.72);line-height:1.9}
+.rome-intro .rule{width:44px;height:1px;background:var(--gold);margin:1.4rem auto}
+
+/* CATEGORY SECTIONS */
+.rome-section{padding:5.5rem 2rem;border-bottom:1px solid var(--bdr)}
+.rome-section:last-of-type{border-bottom:none}
+.rome-section:nth-child(even){background:var(--warm)}
+.rome-section:nth-child(odd){background:var(--cream)}
+.rome-inner{max-width:1080px;margin:0 auto}
+.rome-cat-header{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:3rem}
+.rome-cat-icon{font-size:1.8rem;line-height:1}
+.rome-cat-title{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:300;color:var(--txt)}
+.rome-cat-title em{font-style:italic;color:var(--forest2)}
+.rome-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.rome-card{background:var(--white);border:1px solid var(--bdr);border-radius:2px;padding:1.8rem 1.6rem;transition:transform .2s,box-shadow .2s}
+.rome-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(30,48,34,.08)}
+.rome-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+.rome-card h3{font-family:var(--serif);font-size:1.22rem;font-weight:500;color:var(--txt);line-height:1.2}
+.rome-dist{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--flt);white-space:nowrap;margin-left:.8rem;margin-top:.2rem}
+.rome-card p{font-family:var(--body);font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:.8rem}
+.rome-tip{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.08em;color:var(--gold);border-top:1px solid var(--bdr);padding-top:.7rem;display:block}
+.rome-tip::before{content:"Laura's tip: ";font-weight:700}
+
+/* DISTANCE MAP STRIP */
+.distance-strip{background:var(--forest);padding:3.5rem 2rem}
+.distance-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.dist-item{padding:2rem 1.4rem;background:rgba(15,28,18,.5);text-align:center}
+.dist-num{font-family:var(--serif);font-size:2.4rem;font-weight:300;color:var(--glt);display:block;line-height:1}
+.dist-label{font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,244,238,.5);margin-top:.4rem;display:block}
+
+/* BOOK CTA */
+.book-cta{background:var(--warm);padding:5rem 2rem;text-align:center;border-top:1px solid var(--bdr)}
+.book-cta h3{font-family:var(--serif);font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:300;font-style:italic;color:var(--forest);margin-bottom:.6rem}
+.book-cta p{font-family:var(--body);font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;max-width:420px;margin-left:auto;margin-right:auto}
+.btn-forest{display:inline-block;background:var(--forest);color:var(--cream);font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.9rem 2rem;border-radius:1px;transition:background .2s,transform .15s}
+.btn-forest:hover{background:var(--forest2);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:var(--bark);color:rgba(248,244,238,.55);padding:3rem 2rem 2rem}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-brand{font-family:var(--serif);font-size:1.3rem;color:var(--glt);font-style:italic}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+.footer-links a{font-family:var(--sans);font-size:.75rem;color:rgba(248,244,238,.45);transition:color .2s;letter-spacing:.06em}
+.footer-links a:hover{color:var(--glt)}
+.footer-copy{width:100%;border-top:1px solid rgba(248,244,238,.08);padding-top:1.4rem;margin-top:.5rem;font-family:var(--sans);font-size:.7rem;color:rgba(248,244,238,.28)}
+
+/* REVEAL */
+.reveal{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease}
+.reveal.animated{opacity:0;transform:translateY(20px)}
+.reveal.animated.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none;position:fixed;top:61px;left:0;right:0;background:rgba(30,48,34,0.98);flex-direction:column;gap:0;border-bottom:1px solid rgba(255,255,255,.08);padding:1rem 0;z-index:199}
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-links a{display:block;padding:.9rem 2rem;color:rgba(248,244,238,.8)!important}
+  .nav-hamburger{display:flex}
+  .distance-inner{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .rome-section{padding:4rem 1.25rem}
+  .distance-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">Hidden <em>Springs</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/#place">The Place</a></li>
+    <li><a href="/story">Our Story</a></li>
+    <li><a href="/packages">Packages</a></li>
+    <li><a href="/journal">Journal</a></li>
+    <li><a href="/rome" class="active">Explore Rome</a></li>
+    <li><a href="/behind-the-scenes">Behind the Scenes</a></li>
+    <li><a href="/#book" class="nav-book">Book Direct</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/3393be0d-2868-4d53-8f41-1d3963962606.jpeg?im_w=1200" alt="Hidden Springs Cottage grounds">
+  </div>
+  <div class="page-hero-content">
+    <div class="page-hero-eyebrow">Local Guide</div>
+    <h1>Rome,<em>Georgia</em></h1>
+    <p class="page-hero-sub">Ten minutes from your door. Worth the whole trip.</p>
+  </div>
+</div>
+
+<div class="rome-intro">
+  <div class="rome-intro-inner">
+    <div class="rule"></div>
+    <p>Most guests expect to spend all their time on the property — and honestly, that's not wrong. But Rome has quietly become one of Northwest Georgia's best small cities, and we'd feel bad if you left without seeing any of it. Here's where we actually go.</p>
+  </div>
+</div>
+
+<div class="distance-strip">
+  <div class="distance-inner">
+    <div class="dist-item">
+      <span class="dist-num">10 min</span>
+      <span class="dist-label">Downtown Rome</span>
+    </div>
+    <div class="dist-item">
+      <span class="dist-num">8 mi</span>
+      <span class="dist-label">Barnsley Resort</span>
+    </div>
+    <div class="dist-item">
+      <span class="dist-num">8 mi</span>
+      <span class="dist-label">Berry College Trails</span>
+    </div>
+    <div class="dist-item">
+      <span class="dist-num">22 mi</span>
+      <span class="dist-label">Johns Mtn Overlook</span>
+    </div>
+  </div>
+</div>
+
+<!-- DINING -->
+<div class="rome-section" id="dining">
+  <div class="rome-inner">
+    <div class="rome-cat-header reveal">
+      <span class="rome-cat-icon">🍽️</span>
+      <h2 class="rome-cat-title">Dining &amp;<em>Drinks</em></h2>
+    </div>
+    <div class="rome-cards">
+      <div class="rome-card reveal">
+        <div class="rome-card-top">
+          <h3>Harvest Moon Cafe</h3>
+          <span class="rome-dist">~7 mi</span>
+        </div>
+        <p>Farm-to-table, local ingredients, genuinely romantic atmosphere. The kind of dinner you talk about on the drive home. Ask for a window table when you call ahead.</p>
+        <span class="rome-tip">Go on a weeknight if you can — quieter, same quality.</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-1">
+        <div class="rome-card-top">
+          <h3>Noble Arts Brewing</h3>
+          <span class="rome-dist">~7 mi</span>
+        </div>
+        <p>Rotating craft taps and a beautiful outdoor patio. Dog-friendly, laid back, and genuinely local. The kind of place that earns a second visit before you finish your first beer.</p>
+        <span class="rome-tip">Friday evenings have live music on the patio most weeks.</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-2">
+        <div class="rome-card-top">
+          <h3>Barnsley Resort Dining</h3>
+          <span class="rome-dist">~8 mi</span>
+        </div>
+        <p>Fine dining on historic Georgia grounds. Worth the splurge for an anniversary dinner — the setting alone does most of the work. Call ahead for reservations.</p>
+        <span class="rome-tip">Pair dinner with a walk through the gardens before sunset.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OUTDOORS -->
+<div class="rome-section" id="outdoors">
+  <div class="rome-inner">
+    <div class="rome-cat-header reveal">
+      <span class="rome-cat-icon">🥾</span>
+      <h2 class="rome-cat-title">Outdoors &amp;<em>Nature</em></h2>
+    </div>
+    <div class="rome-cards">
+      <div class="rome-card reveal">
+        <div class="rome-card-top">
+          <h3>Johns Mountain Overlook</h3>
+          <span class="rome-dist">~22 mi</span>
+        </div>
+        <p>A moderate ridge hike with sweeping panoramic views of the Coosa Valley. Bring a picnic for the summit. Best in mid-October when the valley turns gold below you.</p>
+        <span class="rome-tip">Start early on weekends — the trailhead fills up fast in fall foliage season.</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-1">
+        <div class="rome-card-top">
+          <h3>Berry College Trails</h3>
+          <span class="rome-dist">~8 mi</span>
+        </div>
+        <p>27,000 open acres on one of the most beautiful college campuses in America. Deer everywhere, stunning old stone buildings, and miles of trails open to the public — free.</p>
+        <span class="rome-tip">The old mill and reservoir area is gorgeous year-round. Otherworldly in autumn.</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-2">
+        <div class="rome-card-top">
+          <h3>Coosa River Walk</h3>
+          <span class="rome-dist">~7 mi</span>
+        </div>
+        <p>A riverside trail through downtown Rome with views of the river confluence and the famous Clock Tower on the hill. Easy walking, beautiful light in the evenings.</p>
+        <span class="rome-tip">The sunset from Heritage Park is a hidden gem — locals know it well.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCES -->
+<div class="rome-section" id="experiences">
+  <div class="rome-inner">
+    <div class="rome-cat-header reveal">
+      <span class="rome-cat-icon">🎨</span>
+      <h2 class="rome-cat-title">Arts &amp;<em>Experiences</em></h2>
+    </div>
+    <div class="rome-cards">
+      <div class="rome-card reveal">
+        <div class="rome-card-top">
+          <h3>Rome First Fridays</h3>
+          <span class="rome-dist">Monthly</span>
+        </div>
+        <p>Gallery walks, live music, and local art along historic Broad Street, every first Friday of the month. If you check in on a Friday, this is the perfect way to start your weekend.</p>
+        <span class="rome-tip">Check the City of Rome events calendar for the month's featured artists.</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-1">
+        <div class="rome-card-top">
+          <h3>Barnsley Resort Golf & Spa</h3>
+          <span class="rome-dist">~8 mi</span>
+        </div>
+        <p>World-class golf, a full spa, and some of the most beautiful grounds in North Georgia — all on a historic antebellum estate. A perfect splurge day.</p>
+        <span class="rome-tip">Book spa treatments at least a week out, especially on weekends.</span>
+      </div>
+      <div class="rome-card reveal reveal-delay-2">
+        <div class="rome-card-top">
+          <h3>Broad Street Shopping</h3>
+          <span class="rome-dist">~7 mi</span>
+        </div>
+        <p>Rome's historic downtown has genuine local shops — antiques, boutiques, galleries, and coffee. The kind of main street that hasn't been turned into a chain corridor yet.</p>
+        <span class="rome-tip">Friday and Saturday afternoons are the liveliest — most shops close Sunday.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="book-cta">
+  <h3>Ready to stay?</h3>
+  <p>You're 10 minutes from all of this — and you get to come home to the spring.</p>
+  <a href="/#book" class="btn-forest">Book Your Stay</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="footer-brand">Hidden Springs Cottage</a>
+    <div class="footer-links">
+      <a href="/#place">The Place</a>
+      <a href="/story">Our Story</a>
+      <a href="/packages">Packages</a>
+      <a href="/journal">Journal</a>
+      <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener">Airbnb</a>
+      <a href="https://www.instagram.com/hiddenspringscottage" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2025–2026 Hidden Springs Cottage · Rome, Georgia · Built by hand. Funded by intention. Made for the moment you need most.</p>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('open'); });
+document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')); });
+function revealAll() { document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')); }
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('animated'); observer.observe(el); });
+  setTimeout(revealAll, 600);
+} else { revealAll(); }
+</script>
+</body>
+</html>

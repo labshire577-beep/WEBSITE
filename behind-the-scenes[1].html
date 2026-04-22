@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Behind the Scenes — Hidden Springs Cottage</title>
+<meta name="description" content="What we're building next, what's in progress, and how every project at Hidden Springs came to be. Guest voting open now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --forest:#1E3022;--forest2:#2D4A30;--flt:#4A7A52;--fltlt:#6B9970;
+  --gold:#B8843A;--glt:#D4A85A;--gpale:#F2E8D5;
+  --cream:#F8F4EE;--warm:#FDFAF6;--white:#FFFFFF;
+  --bark:#2E1A0E;--bark2:#4A2E18;
+  --txt:#18140F;--mid:#3D3328;--muted:#7A7068;
+  --bdr:rgba(70,55,40,0.12);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+  --body:'Lora',serif;
+}
+body{font-family:var(--body);background:var(--cream);color:var(--txt);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(30,48,34,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.07);transition:padding .3s,box-shadow .3s}
+nav.scrolled{padding:.85rem 3rem;background:rgba(30,48,34,0.98);box-shadow:0 2px 24px rgba(0,0,0,.2)}
+.nav-logo{font-family:var(--serif);font-size:1.15rem;font-weight:400;letter-spacing:.06em;color:var(--cream)}
+.nav-logo em{font-style:italic;color:var(--glt)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,244,238,.7);transition:color .2s}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a.active{color:var(--glt)}
+.nav-book{background:var(--gold)!important;color:var(--bark)!important;padding:.42rem 1.2rem;border-radius:1px;font-weight:600!important;letter-spacing:.14em!important;transition:background .2s!important}
+.nav-book:hover{background:var(--glt)!important}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:22px;height:1px;background:var(--cream);transition:.3s}
+
+/* ── HERO ── */
+.page-hero{position:relative;height:60vh;min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,20,12,.48) 0%,rgba(8,16,10,.84) 100%)}
+.page-hero-content{position:relative;z-index:1;text-align:center;padding:0 2rem;max-width:660px}
+.page-hero-eyebrow{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(212,168,90,.85);margin-bottom:1.2rem;display:flex;align-items:center;justify-content:center;gap:1rem}
+.page-hero-eyebrow::before,.page-hero-eyebrow::after{content:'';display:block;width:32px;height:1px;background:rgba(212,168,90,.4)}
+.page-hero h1{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:300;color:var(--cream);line-height:1.02;margin-bottom:.8rem}
+.page-hero h1 em{display:block;font-style:italic;color:var(--glt)}
+.page-hero-sub{font-family:var(--body);font-style:italic;font-size:1.02rem;color:rgba(248,244,238,.65);line-height:1.85;max-width:500px;margin:0 auto}
+
+/* ── SECTION ANCHORS ── */
+.jump-bar{background:var(--forest);padding:0 2rem;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:61px;z-index:100}
+.jump-inner{max-width:1080px;margin:0 auto;display:flex;gap:0;overflow-x:auto}
+.jump-link{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,244,238,.45);padding:1rem 1.4rem;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;text-decoration:none;display:block}
+.jump-link:hover{color:var(--cream);border-bottom-color:rgba(248,244,238,.2)}
+.jump-link.active{color:var(--glt);border-bottom-color:var(--glt)}
+
+/* ── SHARED ── */
+.inner{max-width:1080px;margin:0 auto}
+.inner-narrow{max-width:820px;margin:0 auto}
+.section-kicker{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--flt);margin-bottom:.8rem;display:block}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:400;color:var(--txt);line-height:1.1;margin-bottom:1.2rem}
+.section-title em{font-style:italic;color:var(--forest2)}
+.rule{width:44px;height:1px;background:var(--gold);margin:1.4rem 0}
+.body-text{font-family:var(--body);font-size:1rem;color:var(--mid);line-height:1.9}
+.body-text+.body-text{margin-top:1rem}
+.btn-forest{display:inline-block;background:var(--forest);color:var(--cream);font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.85rem 1.8rem;border-radius:1px;transition:background .2s,transform .15s}
+.btn-forest:hover{background:var(--forest2);transform:translateY(-1px)}
+.btn-outline{display:inline-block;border:1px solid rgba(30,48,34,.28);color:var(--forest);font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:.85rem 1.8rem;border-radius:1px;transition:border-color .2s,background .2s}
+.btn-outline:hover{border-color:var(--forest);background:rgba(30,48,34,.04)}
+
+/* ── VOTE SECTION ── */
+.vote-section{padding:6rem 2rem 7rem;background:var(--forest)}
+.vote-section .section-kicker{color:rgba(212,168,90,.8)}
+.vote-section .section-title{color:var(--cream)}
+.vote-section .section-title em{color:var(--glt)}
+.vote-section .rule{background:var(--gold)}
+.vote-section .body-text{color:rgba(248,244,238,.68)}
+.vote-header{max-width:600px;margin-bottom:3.5rem}
+.vote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.vote-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:2px;padding:1.8rem 1.6rem;transition:border-color .2s,background .2s,transform .2s;cursor:pointer}
+.vote-card:hover{border-color:rgba(212,168,90,.35);background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.vote-card.voted{border-color:var(--glt);background:rgba(212,168,90,.07);transform:none}
+.vote-icon{font-size:1.7rem;margin-bottom:1rem;display:block}
+.vote-card h3{font-family:var(--serif);font-size:1.22rem;font-weight:400;color:var(--cream);font-style:italic;margin-bottom:.4rem;line-height:1.2}
+.vote-card p{font-family:var(--body);font-size:.88rem;color:rgba(248,244,238,.52);line-height:1.72;margin-bottom:1.2rem}
+.vote-bar-wrap{background:rgba(255,255,255,.08);border-radius:1px;height:3px;overflow:hidden;margin-bottom:.45rem}
+.vote-bar{height:3px;background:linear-gradient(to right,var(--gold),var(--glt));border-radius:1px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.vote-count{font-family:var(--sans);font-size:.62rem;color:rgba(212,168,90,.55);letter-spacing:.08em}
+.vote-btn{margin-top:1.2rem;width:100%;padding:.62rem;background:none;border:1px solid rgba(212,168,90,.28);color:rgba(212,168,90,.7);font-family:var(--sans);font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:1px;transition:all .2s}
+.vote-btn:hover{background:rgba(212,168,90,.1);border-color:var(--glt);color:var(--glt)}
+.vote-card.voted .vote-btn{background:rgba(212,168,90,.12);border-color:var(--glt);color:var(--glt);cursor:default}
+.vote-note{font-family:var(--body);font-style:italic;font-size:.85rem;color:rgba(248,244,238,.3);text-align:center;margin-top:2rem}
+
+/* ── IN PROGRESS ── */
+.inprogress-section{padding:6rem 2rem;background:var(--warm)}
+.inprogress-card{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1080px;margin:0 auto}
+.inprogress-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(184,132,58,.35);padding:.28rem .9rem;border-radius:1px;margin-bottom:1rem}
+.inprogress-badge::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.inprogress-includes{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:1.4rem}
+.inprogress-includes li{font-family:var(--sans);font-size:.82rem;color:var(--mid);display:flex;align-items:baseline;gap:.6rem}
+.inprogress-includes li::before{content:'→';color:var(--gold);font-size:.75rem;flex-shrink:0}
+.inprogress-eta{margin-top:1.8rem;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--flt)}
+.inprogress-photo{border-radius:2px;overflow:hidden;aspect-ratio:4/3}
+
+/* ── COMPLETED PROJECTS ── */
+.completed-section{padding:6rem 2rem 7rem;background:var(--cream)}
+.completed-section .section-kicker{color:var(--flt)}
+.completed-section .section-title{color:var(--txt)}
+.project-stack{display:flex;flex-direction:column;gap:5rem;margin-top:4rem}
+
+.project-entry{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.project-entry:nth-child(even){direction:rtl}
+.project-entry:nth-child(even)>*{direction:ltr}
+.project-photo{border-radius:2px;overflow:hidden}
+.project-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.project-photo:hover img{transform:scale(1.03)}
+.project-year-badge{font-family:var(--sans);font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(70,55,40,.07);padding:.28rem .85rem;border-radius:1px;display:inline-block;margin-bottom:.8rem}
+.project-text h3{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:400;color:var(--txt);line-height:1.15;margin-bottom:.6rem}
+.project-text h3 em{font-style:italic;color:var(--forest2)}
+.project-text p{font-family:var(--body);font-size:.97rem;color:var(--mid);line-height:1.88;margin-bottom:.9rem}
+.project-text p+p{margin-top:.2rem}
+.project-divider{width:44px;height:1px;background:var(--gold);margin:1.2rem 0}
+
+/* ── CREDIT SECTION ── */
+.credit-section{padding:6rem 2rem;background:var(--gpale);border-top:1px solid rgba(184,132,58,.2)}
+.credit-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;max-width:1080px;margin:0 auto}
+.credit-text .section-kicker{color:var(--bark2)}
+.credit-text .section-title{color:var(--bark)}
+.credit-text .section-title em{color:var(--gold)}
+.credit-text .rule{background:var(--gold)}
+.credit-text .body-text{color:var(--mid)}
+.credit-stat{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:300;color:var(--gold);line-height:1;display:block;margin:1.8rem 0 .4rem}
+.credit-stat-label{font-family:var(--sans);font-size:.65rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--bark2)}
+.credit-cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn-bark{display:inline-block;background:var(--bark);color:var(--cream);font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.85rem 1.8rem;border-radius:1px;transition:background .2s}
+.btn-bark:hover{background:var(--bark2)}
+.btn-outline-bark{display:inline-block;border:1px solid rgba(46,26,14,.28);color:var(--bark);font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:.85rem 1.8rem;border-radius:1px;transition:border-color .2s,background .2s}
+.btn-outline-bark:hover{border-color:var(--bark);background:rgba(46,26,14,.04)}
+.credit-cards{display:flex;flex-direction:column;gap:1rem}
+.credit-card{background:var(--white);border:1px solid rgba(184,132,58,.18);border-radius:2px;padding:1.4rem 1.6rem;display:flex;gap:1rem;align-items:flex-start}
+.credit-card-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.credit-card h4{font-family:var(--serif);font-size:1.05rem;font-weight:500;color:var(--bark);margin-bottom:.3rem}
+.credit-card p{font-size:.86rem;color:var(--muted);line-height:1.65}
+
+/* ── FOOTER ── */
+footer{background:var(--bark);color:rgba(248,244,238,.55);padding:3rem 2rem 2rem}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-brand{font-family:var(--serif);font-size:1.3rem;color:var(--glt);font-style:italic}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+.footer-links a{font-family:var(--sans);font-size:.75rem;color:rgba(248,244,238,.45);transition:color .2s;letter-spacing:.06em}
+.footer-links a:hover{color:var(--glt)}
+.footer-copy{width:100%;border-top:1px solid rgba(248,244,238,.08);padding-top:1.4rem;margin-top:.5rem;font-family:var(--sans);font-size:.7rem;color:rgba(248,244,238,.28)}
+
+/* ── REVEAL ── */
+.reveal{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease}
+.reveal.animated{opacity:0;transform:translateY(22px)}
+.reveal.animated.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none;position:fixed;top:61px;left:0;right:0;background:rgba(30,48,34,0.98);flex-direction:column;gap:0;border-bottom:1px solid rgba(255,255,255,.08);padding:1rem 0;z-index:199}
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-links a{display:block;padding:.9rem 2rem;color:rgba(248,244,238,.8)!important}
+  .nav-hamburger{display:flex}
+  .inprogress-card,.project-entry,.credit-grid{grid-template-columns:1fr}
+  .project-entry:nth-child(even){direction:ltr}
+  .jump-bar{top:55px}
+}
+@media(max-width:600px){
+  .vote-section,.inprogress-section,.completed-section,.credit-section{padding:4rem 1.25rem 5rem}
+  .project-stack{gap:3.5rem}
+  .credit-cta-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">Hidden <em>Springs</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/#place">The Place</a></li>
+    <li><a href="/story">Our Story</a></li>
+    <li><a href="/packages">Packages</a></li>
+    <li><a href="/rome">Explore Rome</a></li>
+    <li><a href="/behind-the-scenes" class="active">Behind the Scenes</a></li>
+    <li><a href="/#book" class="nav-book">Book Direct</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/aa155440-f43e-41d5-8814-23a71e2e4190.jpeg?im_w=1200" alt="Building Hidden Springs">
+  </div>
+  <div class="page-hero-content">
+    <div class="page-hero-eyebrow">Hidden Springs Cottage</div>
+    <h1>Behind<em>the Scenes</em></h1>
+    <p class="page-hero-sub">What we're building next. What's in progress. Every project that made this place what it is — and how we built it.</p>
+  </div>
+</div>
+
+<!-- JUMP BAR -->
+<div class="jump-bar">
+  <div class="jump-inner">
+    <a href="#vote" class="jump-link active">Vote: What's Next</a>
+    <a href="#inprogress" class="jump-link">In Progress</a>
+    <a href="#completed" class="jump-link">Completed Projects</a>
+    <a href="#credit" class="jump-link">The Strategy</a>
+  </div>
+</div>
+
+<!-- ① VOTE: WHAT'S NEXT -->
+<div class="vote-section" id="vote">
+  <div class="inner">
+    <div class="vote-header reveal">
+      <span class="section-kicker">Coming Next</span>
+      <h2 class="section-title">What should we<br><em>build next?</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">We have a shortlist. You have a vote. Whatever earns the most support is what Chris builds next. One vote per person — it counts. Results are reviewed each season and the winning project gets scheduled.</p>
+    </div>
+    <div class="vote-grid reveal">
+      <div class="vote-card" onclick="castVote(this,'deck')">
+        <span class="vote-icon">🪵</span>
+        <h3>Hot Tub Deck</h3>
+        <p>A proper built deck surrounding the hot tub area — a dedicated space to step out of the water, dry off, and take in the pond views without standing in the grass.</p>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-deck" style="width:62%"></div></div>
+        <span class="vote-count" id="count-deck">62 votes</span>
+        <button class="vote-btn" id="btn-deck">Cast My Vote</button>
+      </div>
+      <div class="vote-card" onclick="castVote(this,'sauna')">
+        <span class="vote-icon">🔥</span>
+        <h3>Outdoor Wood-Fired Sauna</h3>
+        <p>A cedar barrel sauna near the spring pool. Heat up, plunge in, repeat. The contrast therapy experience that turns a weekend into something you talk about for months.</p>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-sauna" style="width:48%"></div></div>
+        <span class="vote-count" id="count-sauna">48 votes</span>
+        <button class="vote-btn" id="btn-sauna">Cast My Vote</button>
+      </div>
+      <div class="vote-card" onclick="castVote(this,'pavilion')">
+        <span class="vote-icon">🏕️</span>
+        <h3>Open-Air Dining Pavilion</h3>
+        <p>A covered outdoor dining area between the ponds with a long farmhouse table, string lights, and a proper outdoor kitchen setup for groups and celebrations.</p>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-pavilion" style="width:35%"></div></div>
+        <span class="vote-count" id="count-pavilion">35 votes</span>
+        <button class="vote-btn" id="btn-pavilion">Cast My Vote</button>
+      </div>
+      <div class="vote-card" onclick="castVote(this,'glamping')">
+        <span class="vote-icon">⛺</span>
+        <h3>Glamping Bell Tent</h3>
+        <p>A furnished canvas bell tent by the back pond — a second accommodation option for friends traveling together or families wanting space with atmosphere.</p>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-glamping" style="width:29%"></div></div>
+        <span class="vote-count" id="count-glamping">29 votes</span>
+        <button class="vote-btn" id="btn-glamping">Cast My Vote</button>
+      </div>
+    </div>
+    <p class="vote-note">Votes are tallied monthly. Chris reviews the results and announces the next project each season.</p>
+  </div>
+</div>
+
+<!-- ② IN PROGRESS -->
+<div class="inprogress-section" id="inprogress">
+  <div class="inprogress-card">
+    <div class="reveal">
+      <span class="inprogress-badge">In Progress</span>
+      <span class="section-kicker">Current Build · 2025</span>
+      <h2 class="section-title">Vining Pergola &amp;<em>Waterfall Feature</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">Chris is building a vining pergola between the two ponds — the centerpiece structure of the entire property. Inside it, he's hand-stacking a stone waterfall, layer by layer, shaping the water's path the same way the original builders did over a century ago.</p>
+      <p class="body-text" style="margin-top:1rem">When the vines grow in and the waterfall is running, this will be the spot guests walk to first. The kind of place you sit down and lose track of time.</p>
+      <ul class="inprogress-includes">
+        <li>Vining pergola structure between the ponds</li>
+        <li>Hand-stacked natural stone waterfall</li>
+        <li>Stream and water feature running through the base</li>
+        <li>Landscaping and planting around the structure</li>
+      </ul>
+      <p class="inprogress-eta">Completing 2025 · Photos being added as it progresses</p>
+    </div>
+    <div class="inprogress-photo reveal reveal-delay-1">
+      <img src="/waterfallbuild.jpeg" alt="Chris hand-stacking the stone waterfall inside the vining pergola — in progress 2025">
+    </div>
+  </div>
+</div>
+
+<!-- ③ COMPLETED PROJECTS -->
+<div class="completed-section" id="completed">
+  <div class="inner">
+    <div class="reveal">
+      <span class="section-kicker">Completed Projects</span>
+      <h2 class="section-title">Everything we've<em>built by hand.</em></h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="project-stack">
+
+      <!-- PROJECT: Hot Tub, Fire Pit & Dock -->
+      <div class="project-entry reveal">
+        <div class="project-photo">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/ea7a960e-e7fc-42b0-a255-8f2fd3ee8ab2.jpeg?im_w=1200" alt="Private hot tub at Hidden Springs">
+        </div>
+        <div class="project-text">
+          <span class="project-year-badge">2024</span>
+          <h3>Hot Tub, Fire Pit<em>& Pond Dock</em></h3>
+          <div class="project-divider"></div>
+          <p>Three of the most-mentioned features in every review we've received — all built and installed in a single season. The private hot tub sits at the perfect angle for stargazing. The fire pit area has a griddle-top grill built into the surround. The dock extends out over the back pond so you can sit with your feet over the water at any hour.</p>
+          <p>These weren't extras. They were the difference between a nice cottage and a place people can't stop talking about.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT: Plunge Pool Pergola -->
+      <div class="project-entry reveal">
+        <div class="project-photo">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/aa155440-f43e-41d5-8814-23a71e2e4190.jpeg?im_w=1200" alt="The plunge pool pergola at Hidden Springs">
+        </div>
+        <div class="project-text">
+          <span class="project-year-badge">2023</span>
+          <h3>Plunge Pool<em>Pergola</em></h3>
+          <div class="project-divider"></div>
+          <p>The spring-fed plunge pool had been sitting unused for years — a century-old structure fed by mountain water, partially collapsed and overgrown. Chris spent months restoring it to its original flow. The water found its way again.</p>
+          <p>Around the pool he built a cedar pergola with heavy timber beams and a curated shade garden. The structure frames the pool without overwhelming it — giving guests a sense of arriving somewhere intentional. The spring runs at 64°F year-round, crystal clear, straight from the mountain.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT: The Cottage -->
+      <div class="project-entry reveal">
+        <div class="project-photo">
+          <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/d4de49b8-02c4-4c56-92a1-c479148182af.jpeg?im_w=1200" alt="Inside the cottage — vaulted ceilings">
+        </div>
+        <div class="project-text">
+          <span class="project-year-badge">2022</span>
+          <h3>The Cottage<em>Build</em></h3>
+          <div class="project-divider"></div>
+          <p>Built from scratch using 0% introductory APR business credit as the primary funding vehicle — zero out of pocket during the build, zero interest during the payoff window. Twenty-foot vaulted ceilings. A woodland mural painted floor to ceiling in the downstairs bedroom. A loft king suite that looks out over the ponds.</p>
+          <p>From the very first guest it earned five stars. Strangers started calling it magical. We didn't engineer that. The land did. We just built around it.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT: Main House Rebuild -->
+      <div class="project-entry reveal">
+        <div class="project-photo">
+          <img src="/first_photo.jpg" alt="Chris and Laura — first day on the property, 2021">
+        </div>
+        <div class="project-text">
+          <span class="project-year-badge">2021</span>
+          <h3>Main House<em>Rebuild</em></h3>
+          <div class="project-divider"></div>
+          <p>This is where it started. A $106,000 cash auction property in Rome, Georgia. The house was a wreck. The land was breathtaking. Chris worked a full day at Suzuki then came home each evening, changed clothes, and rebuilt until long after dark — for seven months, while we lived on-site in a camper.</p>
+          <p>Personal loans, borrowed equity from every asset we had, and grit. When it was finished, we finally moved in. It wasn't the end of anything. It was the beginning of everything you see here.</p>
+          <a href="/story" class="btn-forest" style="margin-top:1.5rem;display:inline-block">Read the Full Origin Story →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ④ THE STRATEGY -->
+<div class="credit-section" id="credit">
+  <div class="credit-grid">
+    <div class="credit-text reveal">
+      <span class="section-kicker">The Strategy Behind It</span>
+      <h2 class="section-title">We built this on<br><em>0% business credit.</em></h2>
+      <div class="rule"></div>
+      <p class="body-text">The house was built the hard way — personal loans, borrowed equity, income sacrifice. The cottage was built smarter. Strategic 0% introductory APR business credit funded the entire build — the same approach Laura teaches through Credit Dusters nationwide.</p>
+      <p class="body-text">Knowing how to use credit strategically is the difference between being broke after you build something and still having runway to make it great. Guests ask about our plans constantly. The answer is yes, and the full roadmap is available.</p>
+      <span class="credit-stat">$106k</span>
+      <span class="credit-stat-label">Total property purchase · cash auction offer</span>
+      <div class="credit-cta-row">
+        <a href="https://creditdusters.com" target="_blank" rel="noopener" class="btn-bark">Visit Credit Dusters</a>
+        <a href="mailto:labshire577@gmail.com" class="btn-outline-bark">Ask About the Plans</a>
+      </div>
+    </div>
+    <div class="credit-cards reveal reveal-delay-1">
+      <div class="credit-card">
+        <span class="credit-card-icon">🏗️</span>
+        <div>
+          <h4>The Build Story</h4>
+          <p>How a $106,000 auction property became a 5-star retreat — using 0% intro APR business credit as the primary funding vehicle for the cottage.</p>
+        </div>
+      </div>
+      <div class="credit-card">
+        <span class="credit-card-icon">📐</span>
+        <div>
+          <h4>The Cottage Plans</h4>
+          <p>Multiple guests have asked for our architectural plans, material lists, and build notes. We're compiling a full package. Email Laura to join the waitlist.</p>
+        </div>
+      </div>
+      <div class="credit-card">
+        <span class="credit-card-icon">🎯</span>
+        <div>
+          <h4>Credit Dusters</h4>
+          <p>Laura's business credit coaching program — the same principles that funded Hidden Springs, taught to clients building their own something from scratch.</p>
+        </div>
+      </div>
+      <div class="credit-card">
+        <span class="credit-card-icon">🌿</span>
+        <div>
+          <h4>Chris's Outdoor Design</h4>
+          <p>Hidden Springs is Chris's portfolio. If you have land and a vision for what it could become, he'd love to hear about it. Every project starts with a conversation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="footer-brand">Hidden Springs Cottage</a>
+    <div class="footer-links">
+      <a href="/#place">The Place</a>
+      <a href="/story">Our Story</a>
+      <a href="/packages">Packages</a>
+      <a href="/rome">Explore Rome</a>
+      <a href="https://www.airbnb.com/rooms/1253533498035781994" target="_blank" rel="noopener">Airbnb</a>
+      <a href="https://www.instagram.com/hiddenspringscottage" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2025–2026 Hidden Springs Cottage · Rome, Georgia · Built by hand. Funded by intention. Made for the moment you need most.</p>
+  </div>
+</footer>
+
+<script>
+// NAV
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('open'); });
+document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')); });
+
+// JUMP BAR ACTIVE STATE
+const sections = ['vote','inprogress','completed','credit'];
+const jumpLinks = document.querySelectorAll('.jump-link');
+window.addEventListener('scroll', () => {
+  let current = 'vote';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 140) current = id;
+  });
+  jumpLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+
+// VOTING
+const votes = JSON.parse(localStorage.getItem('hsc_votes_v2') || '{}');
+const baseCounts = { deck: 62, sauna: 48, pavilion: 35, glamping: 29 };
+
+function castVote(card, id) {
+  if (votes[id]) return;
+  votes[id] = true;
+  localStorage.setItem('hsc_votes_v2', JSON.stringify(votes));
+  applyVoted(card, id);
+  // Nudge the bar up slightly
+  const bar = document.getElementById('bar-' + id);
+  const currentW = parseFloat(bar.style.width);
+  bar.style.width = Math.min(currentW + 2, 100) + '%';
+  baseCounts[id]++;
+  document.getElementById('count-' + id).textContent = baseCounts[id] + ' votes';
+}
+
+function applyVoted(card, id) {
+  card.classList.add('voted');
+  const btn = document.getElementById('btn-' + id);
+  if (btn) btn.textContent = '✓ Voted';
+}
+
+// Restore on load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.vote-card').forEach(card => {
+    const match = card.getAttribute('onclick').match(/'([^']+)'\)/);
+    if (match && votes[match[1]]) applyVoted(card, match[1]);
+  });
+});
+
+// REVEAL
+function revealAll() { document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')); }
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('animated'); obs.observe(el); });
+  setTimeout(revealAll, 600);
+} else { revealAll(); }
+</script>
+</body>
+</html>
