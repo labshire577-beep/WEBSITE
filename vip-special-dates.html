@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<title>Share Your Special Dates | Hidden Springs VIP</title>
+<meta name="description" content="Share optional birthdays and anniversary dates so Hidden Springs VIP can remember your special days with care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --forest:#1E3022;--forest2:#2D4A30;--flt:#4A7A52;--fltlt:#6B9970;
+  --gold:#B8843A;--glt:#D4A85A;--gpale:#F2E8D5;
+  --cream:#F8F4EE;--warm:#FDFAF6;--white:#FFFFFF;
+  --bark:#2E1A0E;--bark2:#4A2E18;
+  --txt:#18140F;--mid:#3D3328;--muted:#7A7068;
+  --bdr:rgba(70,55,40,0.12);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+  --body:'Lora',serif;
+}
+body{font-family:var(--body);background:var(--cream);color:var(--txt);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(30,48,34,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.07);transition:padding .3s,box-shadow .3s}
+nav.scrolled{padding:.85rem 3rem;background:rgba(30,48,34,0.98);box-shadow:0 2px 24px rgba(0,0,0,.2)}
+.nav-logo{font-family:var(--serif);font-size:1.15rem;font-weight:400;letter-spacing:.06em;color:var(--cream)}
+.nav-logo em{font-style:italic;color:var(--glt)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,244,238,.7);transition:color .2s}
+.nav-links a:hover{color:var(--cream)}
+.nav-book{background:var(--gold)!important;color:var(--bark)!important;padding:.42rem 1.2rem;border-radius:1px;font-weight:600!important;letter-spacing:.14em!important;transition:background .2s!important}
+.nav-book:hover{background:var(--glt)!important}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:22px;height:1px;background:var(--cream);transition:.3s}
+
+.page-hero{position:relative;min-height:52vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8.5rem 0 4rem}
+.page-hero-bg{position:absolute;inset:0}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,20,12,.48) 0%,rgba(8,16,10,.82) 100%)}
+.page-hero-content{position:relative;z-index:1;text-align:center;padding:0 2rem;max-width:780px}
+.page-hero-eyebrow{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(212,168,90,.85);margin-bottom:1.2rem;display:flex;align-items:center;justify-content:center;gap:1rem}
+.page-hero-eyebrow::before,.page-hero-eyebrow::after{content:'';display:block;width:32px;height:1px;background:rgba(212,168,90,.4)}
+.page-hero h1{font-family:var(--serif);font-size:clamp(2.1rem,5vw,3.6rem);font-weight:300;color:var(--cream);line-height:1.12;margin-bottom:1rem}
+.page-hero-rule{width:44px;height:1px;background:rgba(212,168,90,.4);margin:1.4rem auto}
+
+.vip-body{max-width:760px;margin:0 auto;padding:3.8rem 2rem 1.5rem}
+.vip-lede{font-family:var(--body);font-size:1.05rem;color:var(--mid);line-height:1.9;text-align:center}
+
+.vip-form-wrap{max-width:720px;margin:0 auto;padding:1.2rem 2rem 5.5rem}
+.vip-form-card{background:var(--warm);border:1px solid var(--bdr);border-radius:2px;padding:2.2rem 1.6rem 1.8rem;box-shadow:0 18px 48px rgba(46,26,14,.08)}
+.vip-form-frame{width:100%;min-height:620px;background:var(--white);border-radius:2px;overflow:hidden}
+.vip-form-frame iframe{width:100%;height:620px;border:none;display:block}
+.form-fallback{margin-top:1.2rem;text-align:center;font-family:var(--sans);font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+.form-fallback a{color:var(--gold);border-bottom:1px solid rgba(184,132,58,.35);padding-bottom:1px}
+.form-fallback a:hover{color:var(--bark)}
+.skip-row{margin-top:1.4rem;text-align:center}
+.skip-link{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(122,112,104,.35);padding-bottom:2px}
+.skip-link:hover{color:var(--bark);border-bottom-color:var(--gold)}
+
+footer{background:var(--bark);color:rgba(248,244,238,.55);padding:3rem 2rem 2rem}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-brand{font-family:var(--serif);font-size:1.3rem;color:var(--glt);font-style:italic}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+.footer-links a{font-family:var(--sans);font-size:.75rem;color:rgba(248,244,238,.45);transition:color .2s;letter-spacing:.06em}
+.footer-links a:hover{color:var(--glt)}
+.footer-copy{width:100%;border-top:1px solid rgba(248,244,238,.08);padding-top:1.4rem;margin-top:.5rem;font-family:var(--sans);font-size:.7rem;color:rgba(248,244,238,.28)}
+
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none;position:fixed;top:61px;left:0;right:0;background:rgba(30,48,34,0.98);flex-direction:column;gap:0;border-bottom:1px solid rgba(255,255,255,.08);padding:1rem 0;z-index:199}
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-links a{display:block;padding:.9rem 2rem;color:rgba(248,244,238,.8)!important}
+  .nav-hamburger{display:flex}
+}
+@media(max-width:600px){
+  .page-hero{min-height:auto;padding:7.5rem 0 3.2rem}
+  .vip-body,.vip-form-wrap{padding-left:1.25rem;padding-right:1.25rem}
+  .vip-form-card{padding:1.6rem 1rem 1.3rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">Hidden <em>Springs</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/#place">The Place</a></li>
+    <li><a href="/story">Our Story</a></li>
+    <li><a href="/packages">Packages</a></li>
+    <li><a href="/#rome">Explore Rome</a></li>
+    <li><a href="/vip">VIP</a></li>
+    <li><a href="/#book" class="nav-book">Book Direct</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" type="button" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1253533498035781994/original/c41b476f-9cc1-48fa-a1cb-b229aabdacee.jpeg?im_w=1200" alt="Hidden Springs Cottage at dusk">
+  </div>
+  <div class="page-hero-content">
+    <div class="page-hero-eyebrow">Hidden Springs VIP</div>
+    <h1>You're In! Share Your Special Dates for Hidden Springs VIP Perks</h1>
+    <div class="page-hero-rule"></div>
+  </div>
+</div>
+
+<div class="vip-body">
+  <p class="vip-lede">If you would like to receive special offers for your special days, share your birthdays and anniversary below free of charge, at no extra cost. All three dates are optional. Share only the ones you would like us to remember.</p>
+</div>
+
+<div class="vip-form-wrap">
+  <div class="vip-form-card">
+    <div class="vip-form-frame">
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/form/rJ9QmcDEgHcqqnoBVXJM"
+        id="inline-rJ9QmcDEgHcqqnoBVXJM"
+        data-layout="{'id':'INLINE'}"
+        data-form-id="rJ9QmcDEgHcqqnoBVXJM"
+        data-form-name="Hidden Springs VIP Special Dates"
+        data-height="620"
+        title="Hidden Springs VIP Special Dates"
+      ></iframe>
+    </div>
+    <p class="form-fallback">If the form does not appear, <a href="https://api.leadconnectorhq.com/widget/form/rJ9QmcDEgHcqqnoBVXJM" target="_blank" rel="noopener">open the Hidden Springs VIP Special Dates form</a>.</p>
+    <div class="skip-row">
+      <a class="skip-link" href="/couples-club-thanks.html">Skip for now</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="footer-brand">Hidden Springs Cottage</a>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/packages">Packages</a>
+      <a href="/story">Our Story</a>
+      <a href="/#book">Book Direct</a>
+      <a href="https://www.instagram.com/hiddenspringscottage" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="footer-copy">Copyright 2025 to 2026 Hidden Springs Cottage. Rome, Georgia. Built by hand. Funded by intention. Made for the moment you need most.</p>
+  </div>
+</footer>
+
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('open'); });
+document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')); });
+</script>
+</body>
+</html>
