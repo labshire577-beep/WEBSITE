@@ -578,6 +578,48 @@ section{padding:7rem 2rem}
   color:var(--txt);margin-bottom:.3rem;font-style:italic;
 }
 .book-card-head p{font-size:.88rem;color:var(--muted)}
+
+/* Hidden Springs VIP */
+.vip-home{background:var(--gpale);padding:7rem 2rem}
+.vip-home-grid{
+  display:grid;grid-template-columns:1fr 1.05fr;
+  gap:4rem;align-items:start;max-width:1080px;margin:0 auto;
+}
+.vip-home .section-kicker{color:var(--gold)}
+.vip-home .section-title{color:var(--bark)}
+.vip-home .section-title em{color:var(--forest2)}
+.vip-home .body-text{color:var(--mid)}
+.vip-home-perks{list-style:none;margin-top:1.8rem;display:flex;flex-direction:column;gap:.85rem}
+.vip-home-perks li{
+  display:flex;align-items:flex-start;gap:.75rem;
+  font-family:var(--sans);font-size:.84rem;
+  color:var(--mid);line-height:1.6;
+}
+.vip-home-perks li::before{
+  content:'';display:inline-block;min-width:8px;height:8px;
+  border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;
+}
+.vip-home-card{
+  background:var(--warm);border:1px solid var(--bdr);border-radius:2px;
+  padding:2rem 1.4rem 1.5rem;
+  box-shadow:0 18px 48px rgba(46,26,14,.08);
+}
+.vip-home-card h3{
+  font-family:var(--serif);font-size:1.55rem;font-weight:400;
+  color:var(--bark);margin-bottom:.35rem;text-align:center;
+}
+.vip-home-card .vip-home-note{
+  font-family:var(--body);font-size:.9rem;color:var(--muted);
+  text-align:center;margin-bottom:1.1rem;
+}
+.vip-home-frame{width:100%;min-height:520px;background:var(--white);overflow:hidden}
+.vip-home-frame iframe{width:100%;height:520px;border:none;display:block}
+.vip-home-fallback{
+  margin-top:1rem;text-align:center;
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.04em;color:var(--muted);
+}
+.vip-home-fallback a{color:var(--gold);border-bottom:1px solid rgba(184,132,58,.35);padding-bottom:1px}
+.vip-home-fallback a:hover{color:var(--bark)}
 .price-row{
   background:var(--forest);border-radius:1px;padding:1.2rem 1.4rem;
   display:flex;align-items:baseline;gap:.5rem;margin-bottom:2rem;
@@ -718,7 +760,7 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
   .nav-links li{border-bottom:1px solid var(--bdr)}
   .nav-links a{display:block;padding:.9rem 2rem;color:var(--mid)!important}
   .nav-hamburger{display:flex}
-  .origin-grid,.chris-grid,.book-grid,.bridge-inner{grid-template-columns:1fr}
+  .origin-grid,.chris-grid,.book-grid,.bridge-inner,.vip-home-grid{grid-template-columns:1fr}
   .origin-img-float{display:none}
   .chris-text{padding:4rem 2rem}
   .chris-photo{min-height:350px}
@@ -732,7 +774,7 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
   .feeling-item{border-right:none;border-bottom:1px solid rgba(248,244,238,.08)}
 }
 @media(max-width:600px){
-  section{padding:5rem 1.25rem}
+  section,.vip-home{padding:5rem 1.25rem}
   .hero h1{font-size:2.6rem}
   .journal-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
@@ -1633,6 +1675,43 @@ footer{background:var(--bark);color:rgba(248,244,238,.55);padding:4rem 2rem 2rem
       </div>
     </div>
   </div>
+</section>
+
+<!-- HIDDEN SPRINGS VIP -->
+<section class="vip-home" id="hidden-springs-vip">
+  <div class="vip-home-grid">
+    <div class="reveal">
+      <span class="section-kicker">Hidden Springs VIP</span>
+      <h2 class="section-title">Join Hidden Springs VIP</h2>
+      <div class="rule"></div>
+      <p class="body-text">Hidden Springs VIP is complimentary after your first stay. Join below and we will keep a place for you, with a warmer way back to the cottage whenever you are ready to return.</p>
+      <ul class="vip-home-perks">
+        <li>Direct booking rates with zero Airbnb or Vrbo service fees</li>
+        <li>A complimentary bottle of wine waiting on every return stay</li>
+        <li>Priority perks and reminders for anniversaries, birthdays, and special dates</li>
+        <li>First access to open weekends and seasonal VIP offers</li>
+      </ul>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="vip-home-card">
+        <h3>Join Hidden Springs VIP</h3>
+        <p class="vip-home-note">Free after your first stay. It only takes a moment.</p>
+        <div class="vip-home-frame">
+          <iframe
+            src="https://api.leadconnectorhq.com/widget/form/pVFlb6HXSbD6o5TsoSaX"
+            id="inline-pVFlb6HXSbD6o5TsoSaX"
+            data-layout="{'id':'INLINE'}"
+            data-form-id="pVFlb6HXSbD6o5TsoSaX"
+            data-form-name="Hidden Springs VIP Signup"
+            data-height="520"
+            title="Hidden Springs VIP Signup"
+          ></iframe>
+        </div>
+        <p class="vip-home-fallback">If the form does not appear, <a href="https://api.leadconnectorhq.com/widget/form/pVFlb6HXSbD6o5TsoSaX" target="_blank" rel="noopener">open the Hidden Springs VIP Signup form</a>.</p>
+      </div>
+    </div>
+  </div>
+  <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 </section>
 
 <!-- FOOTER -->
