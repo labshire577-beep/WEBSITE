@@ -243,7 +243,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
 .confirm-flash.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* PACKAGE INQUIRY FORM */
-.inquiry-section{background:var(--page-bg);padding:6rem 2rem 8rem;border-top:1px solid var(--bdr);scroll-margin-top:5.5rem}
+.inquiry-section{background:var(--page-bg);padding:6rem 2rem 9.5rem;border-top:1px solid var(--bdr);scroll-margin-top:5.5rem}
 .inquiry-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start}
 .inquiry-copy .rule{margin:1.2rem 0}
 .inquiry-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;padding:1.6rem 1.4rem 1.2rem;box-shadow:0 4px 28px rgba(30,48,34,.06)}
@@ -780,10 +780,11 @@ function updateBar() {
     document.body.style.paddingBottom = '0';
   }
 
-  syncPackageForm();
+  if (packageFormOpened) syncPackageForm();
 }
 
 const PACKAGE_FORM_BASE = 'https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM';
+let packageFormOpened = false;
 
 function getSelectionSummary() {
   const cards = document.querySelectorAll('.pkg-card');
@@ -824,6 +825,7 @@ function syncPackageForm() {
 function sendOrder() {
   if (selected.size === 0) return;
 
+  packageFormOpened = true;
   syncPackageForm();
 
   const inquiry = document.getElementById('package-inquiry');
@@ -834,7 +836,9 @@ function sendOrder() {
   setTimeout(() => flash.classList.remove('show'), 4000);
 }
 
-document.getElementById('guestName').addEventListener('change', syncPackageForm);
+document.getElementById('guestName').addEventListener('change', () => {
+  if (packageFormOpened) syncPackageForm();
+});
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body>
