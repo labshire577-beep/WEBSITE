@@ -85,7 +85,7 @@ nav.scrolled{padding:.85rem 3rem;box-shadow:0 2px 24px rgba(30,48,34,.07)}
 
 /* PACKAGE CARDS */
 .pkg-list{display:flex;flex-direction:column;gap:1.4rem}
-.pkg-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;display:grid;grid-template-columns:200px 1fr 130px;overflow:hidden;transition:box-shadow .3s,transform .3s}
+.pkg-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;display:grid;grid-template-columns:200px 1fr 170px;overflow:hidden;transition:box-shadow .3s,transform .3s}
 .pkg-card:hover{box-shadow:0 8px 40px rgba(30,48,34,.09);transform:translateY(-2px)}
 
 .pkg-photo{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero-bg) 0%,var(--section-alt) 100%);display:flex;align-items:center;justify-content:center;min-height:180px}
@@ -110,6 +110,12 @@ nav.scrolled{padding:.85rem 3rem;box-shadow:0 2px 24px rgba(30,48,34,.07)}
 .pkg-price-label{font-family:var(--sans);font-size:.57rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(74,122,82,.5)}
 .pkg-price{font-family:var(--serif);font-size:2.7rem;font-weight:300;color:var(--forest);line-height:1}
 .pkg-price sup{font-size:.9rem;vertical-align:super;font-family:var(--sans);font-weight:500;color:var(--accent-gold)}
+.pkg-price-tiers{display:flex;flex-direction:column;gap:.55rem;align-items:center}
+.pkg-price-tier{display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.pkg-price-tier span{font-family:var(--sans);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pkg-order-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:2.4rem;background:var(--forest);color:var(--cream);font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.9rem 1.8rem;border-radius:1px;transition:background .2s,transform .15s}
+.pkg-order-btn:hover{background:var(--forest2);transform:translateY(-1px)}
+.pkg-list-cta{text-align:center}
 
 /* HOW TO ORDER */
 .order-section{background:var(--section-alt);padding:6rem 2rem;border-top:1px solid var(--bdr)}
@@ -155,106 +161,18 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
 .footer-airbnb{font-family:var(--sans);font-size:.7rem;color:rgba(248,244,238,.38);transition:color .2s}
 .footer-airbnb:hover{color:rgba(248,244,238,.75)}
 
-/* CHECKBOX SELECTION */
-.pkg-card{cursor:pointer}
-.pkg-card.selected{
-  border-color:var(--accent-green);
-  box-shadow:0 0 0 2px rgba(74,122,82,.2), 0 8px 40px rgba(30,48,34,.1);
-  transform:translateY(-2px);
-}
-.pkg-check{
-  display:flex;align-items:center;justify-content:center;
-  width:28px;height:28px;border-radius:50%;
-  border:2px solid var(--card-border);
-  background:var(--card-bg);
-  transition:all .2s;flex-shrink:0;
-  margin-left:auto;
-}
-.pkg-check svg{opacity:0;transform:scale(0.5);transition:all .2s}
-.pkg-card.selected .pkg-check{
-  background:var(--accent-green);border-color:var(--accent-green);
-}
-.pkg-card.selected .pkg-check svg{opacity:1;transform:scale(1)}
-.pkg-card.selected .pkg-meta{background:rgba(74,122,82,.08)}
-.pkg-card.selected .pkg-price{color:var(--accent-green)}
-
-/* STICKY ORDER BAR */
-.order-bar{
-  position:fixed;bottom:0;left:0;right:0;z-index:300;
-  background:var(--forest);
-  border-top:1px solid rgba(255,255,255,.08);
-  padding:1rem 2rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
-  transform:translateY(100%);
-  transition:transform .35s cubic-bezier(.22,1,.36,1);
-  box-shadow:0 -8px 40px rgba(0,0,0,.18);
-}
-.order-bar.visible{transform:translateY(0)}
-.order-bar-left{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;flex:1;min-width:0}
-.order-bar-count{
-  font-family:var(--sans);font-size:.62rem;font-weight:600;
-  letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(248,244,238,.5);white-space:nowrap;
-}
-.order-bar-items{
-  font-family:var(--body);font-size:.88rem;font-style:italic;
-  color:rgba(248,244,238,.75);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.order-bar-total{
-  font-family:var(--serif);font-size:1.5rem;font-weight:300;
-  color:var(--cream);white-space:nowrap;
-}
-.order-bar-total sup{font-family:var(--sans);font-size:.75rem;color:rgba(212,168,90,.8);vertical-align:super}
-.order-bar-btn{
-  background:var(--accent-gold);color:var(--bark);
-  font-family:var(--sans);font-size:.7rem;font-weight:700;
-  letter-spacing:.16em;text-transform:uppercase;
-  padding:.75rem 1.8rem;border-radius:1px;border:none;cursor:pointer;
-  transition:background .2s,transform .15s;white-space:nowrap;flex-shrink:0;
-}
-.order-bar-btn:hover{background:var(--glt);transform:translateY(-1px)}
-.order-bar-btn:disabled{opacity:.4;cursor:default;transform:none}
-
-/* NAME INPUT IN ORDER BAR */
-.order-bar-name{
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:2px;
-  padding:.55rem .9rem;
-  font-family:var(--body);font-size:.88rem;
-  color:var(--cream);
-  width:180px;flex-shrink:0;
-}
-.order-bar-name::placeholder{color:rgba(248,244,238,.35)}
-.order-bar-name:focus{outline:none;border-color:rgba(201,146,62,.5);background:rgba(255,255,255,.13)}
-
-/* CONFIRMATION FLASH */
-.confirm-flash{
-  position:fixed;top:5rem;left:50%;transform:translateX(-50%) translateY(-20px);
-  background:var(--accent-green);color:white;
-  font-family:var(--sans);font-size:.75rem;font-weight:600;
-  letter-spacing:.12em;text-transform:uppercase;
-  padding:.85rem 1.8rem;border-radius:2px;
-  box-shadow:0 4px 24px rgba(0,0,0,.15);
-  opacity:0;transition:all .3s;z-index:400;pointer-events:none;
-  white-space:nowrap;
-}
-.confirm-flash.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* PACKAGE INQUIRY FORM */
-.inquiry-section{background:var(--page-bg);padding:6rem 2rem 9.5rem;border-top:1px solid var(--bdr);scroll-margin-top:5.5rem}
-.inquiry-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start}
+/* PACKAGE CHECKOUT FORM */
+.inquiry-section{background:var(--page-bg);padding:6rem 2rem 6rem;border-top:1px solid var(--bdr);scroll-margin-top:5.5rem}
+.inquiry-grid{display:grid;grid-template-columns:1fr;gap:2.4rem;align-items:start}
+.inquiry-copy{max-width:680px}
 .inquiry-copy .rule{margin:1.2rem 0}
 .inquiry-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;padding:1.6rem 1.4rem 1.2rem;box-shadow:0 4px 28px rgba(30,48,34,.06)}
 .inquiry-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:300;font-style:italic;color:var(--forest);margin-bottom:.55rem}
 .inquiry-card p{font-family:var(--body);font-size:.91rem;color:var(--mid);line-height:1.82;margin-bottom:1.1rem}
-.inquiry-frame{width:100%;min-height:600px;background:var(--warm);border:1px solid var(--bdr);border-radius:3px;overflow:hidden}
-.inquiry-frame iframe{width:100%;height:600px;border:none;border-radius:3px;display:block}
+.inquiry-frame{width:100%;min-height:1150px;background:var(--warm);border:1px solid var(--bdr);border-radius:3px;overflow:auto}
+.inquiry-frame iframe{width:100%;height:1200px;min-height:1150px;border:none;border-radius:3px;display:block}
 .inquiry-fallback{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:.9rem}
 .inquiry-fallback a{color:var(--accent-green);border-bottom:1px solid rgba(74,122,82,.28)}
-.inquiry-live-summary{font-family:var(--body);font-size:.86rem;color:var(--mid);white-space:pre-line;background:var(--section-alt);border:1px solid var(--bdr);border-radius:3px;padding:.85rem 1rem;margin:0 0 1rem}
-.inquiry-live-note{font-family:var(--sans);font-size:.72rem;color:var(--muted);margin:-.4rem 0 1rem}
 
 /* SCROLL REVEAL */
 .reveal{opacity:1;transform:translateY(0);transition:opacity .65s ease,transform .65s ease}
@@ -278,6 +196,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
   .pkg-photo{min-height:200px;width:100%}
   .pkg-body{border-left:none;border-top:1px solid var(--bdr)}
   .pkg-meta{flex-direction:row;align-items:center;border-left:none;border-top:1px solid var(--bdr);padding:1.2rem 2rem;justify-content:space-between}
+  .pkg-price-tiers{flex-direction:row;gap:1.2rem}
   .order-grid{grid-template-columns:1fr}
   .inquiry-grid{grid-template-columns:1fr;gap:2rem}
   .footer-grid{grid-template-columns:1fr 1fr}
@@ -326,22 +245,22 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
     <div class="how-step">
       <span class="how-num">1</span>
       <div>
-        <h3>Tap to Select</h3>
-        <p>Click any package card below to select it. Pick as many as you'd like — they'll add up in a running total at the bottom.</p>
+        <h3>Browse the Packages</h3>
+        <p>Look through the add-on packages below. Each one is arranged personally so it is waiting when you arrive.</p>
       </div>
     </div>
     <div class="how-step">
       <span class="how-num">2</span>
       <div>
-        <h3>Send Your Selections</h3>
-        <p>Hit the "Send My Selections" button to open the inquiry form on this page. Your chosen packages and running total fill in automatically. Add your details and submit.</p>
+        <h3>Choose in Checkout</h3>
+        <p>Select your add-on packages in the checkout form below, then add your stay dates and any special notes.</p>
       </div>
     </div>
     <div class="how-step">
       <span class="how-num">3</span>
       <div>
-        <h3>Laura Bills Through Your Platform</h3>
-        <p>Laura sends the invoice through Airbnb, VRBO, or direct — whichever you booked on. Everything is set up and waiting when you arrive.</p>
+        <h3>Pay Securely</h3>
+        <p>Pay securely on the spot with card, Apple Pay, or Google Pay. Laura will have everything ready when you arrive.</p>
       </div>
     </div>
   </div>
@@ -360,7 +279,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
     <div class="pkg-list">
 
       <!-- ROMANCE -->
-      <div class="pkg-card reveal reveal-delay-1" data-name="The Romance Package" data-price="85" onclick="toggleCard(this)">
+      <div class="pkg-card reveal reveal-delay-1">
         <div class="pkg-photo">
           <div class="pkg-photo-placeholder">
             <span class="ph-icon">🥂</span>
@@ -381,12 +300,11 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
         <div class="pkg-meta">
           <span class="pkg-price-label">Add-on</span>
           <div class="pkg-price"><sup>$</sup>85</div>
-          <div class="pkg-check"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1 5.5L5 9.5L13 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
 
       <!-- CAMPFIRE -->
-      <div class="pkg-card reveal reveal-delay-2" data-name="The Campfire Package" data-price="55" onclick="toggleCard(this)">
+      <div class="pkg-card reveal reveal-delay-2">
         <div class="pkg-photo">
           <div class="pkg-photo-placeholder">
             <span class="ph-icon">🔥</span>
@@ -408,12 +326,11 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
         <div class="pkg-meta">
           <span class="pkg-price-label">Add-on</span>
           <div class="pkg-price"><sup>$</sup>55</div>
-          <div class="pkg-check"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1 5.5L5 9.5L13 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
 
       <!-- FISHING -->
-      <div class="pkg-card reveal reveal-delay-1" data-name="The Fishing Package" data-price="45" onclick="toggleCard(this)">
+      <div class="pkg-card reveal reveal-delay-1">
         <div class="pkg-photo">
           <div class="pkg-photo-placeholder">
             <span class="ph-icon">🎣</span>
@@ -435,12 +352,11 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
         <div class="pkg-meta">
           <span class="pkg-price-label">Add-on</span>
           <div class="pkg-price"><sup>$</sup>45</div>
-          <div class="pkg-check"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1 5.5L5 9.5L13 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
 
       <!-- FARMHOUSE BREAKFAST -->
-      <div class="pkg-card reveal reveal-delay-2" data-name="Farmhouse Breakfast" data-price="19" onclick="toggleCard(this)">
+      <div class="pkg-card reveal reveal-delay-2">
         <div class="pkg-photo">
           <div class="pkg-photo-placeholder">
             <span class="ph-icon">🍳</span>
@@ -458,13 +374,12 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
         </div>
         <div class="pkg-meta">
           <span class="pkg-price-label">Add-on</span>
-          <div class="pkg-price"><sup>$</sup>19</div>
-          <div class="pkg-check"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1 5.5L5 9.5L13 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pkg-price"><sup>$</sup>55</div>
         </div>
       </div>
 
       <!-- ANNIVERSARY -->
-      <div class="pkg-card reveal reveal-delay-1" data-name="Anniversary Setup" data-price="95" onclick="toggleCard(this)">
+      <div class="pkg-card reveal reveal-delay-1">
         <div class="pkg-photo">
           <div class="pkg-photo-placeholder">
             <span class="ph-icon">✨</span>
@@ -483,14 +398,13 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
           </ul>
         </div>
         <div class="pkg-meta">
-          <span class="pkg-price-label">Starting at</span>
+          <span class="pkg-price-label">Add-on</span>
           <div class="pkg-price"><sup>$</sup>95</div>
-          <div class="pkg-check"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1 5.5L5 9.5L13 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
 
       <!-- BIRTHDAY -->
-      <div class="pkg-card reveal reveal-delay-2" data-name="Birthday Setup" data-price="55" onclick="toggleCard(this)">
+      <div class="pkg-card reveal reveal-delay-2">
         <div class="pkg-photo">
           <div class="pkg-photo-placeholder">
             <span class="ph-icon">🎂</span>
@@ -508,14 +422,13 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
           </ul>
         </div>
         <div class="pkg-meta">
-          <span class="pkg-price-label">Starting at</span>
+          <span class="pkg-price-label">Add-on</span>
           <div class="pkg-price"><sup>$</sup>55</div>
-          <div class="pkg-check"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1 5.5L5 9.5L13 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
 
       <!-- CHARCUTERIE -->
-      <div class="pkg-card reveal reveal-delay-1" data-name="Charcuterie Arrival" data-price="65" onclick="toggleCard(this)">
+      <div class="pkg-card reveal reveal-delay-1">
         <div class="pkg-photo">
           <div class="pkg-photo-placeholder">
             <span class="ph-icon">🧀</span>
@@ -534,12 +447,23 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
           </ul>
         </div>
         <div class="pkg-meta">
-          <span class="pkg-price-label">Starting at</span>
-          <div class="pkg-price"><sup>$</sup>65</div>
-          <div class="pkg-check"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1 5.5L5 9.5L13 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="pkg-price-label">Add-on</span>
+          <div class="pkg-price-tiers">
+            <div class="pkg-price-tier">
+              <div class="pkg-price"><sup>$</sup>75</div>
+              <span>For 2</span>
+            </div>
+            <div class="pkg-price-tier">
+              <div class="pkg-price"><sup>$</sup>95</div>
+              <span>For 4</span>
+            </div>
+          </div>
         </div>
       </div>
 
+    </div>
+    <div class="pkg-list-cta reveal">
+      <a href="#package-inquiry" class="pkg-order-btn">Order Packages Below</a>
     </div>
   </div>
 </section>
@@ -550,29 +474,29 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
     <div class="order-grid reveal">
       <div class="order-text">
         <span class="section-kicker">How to Add a Package</span>
-        <h2 class="section-title">Select, send,<br><em>done.</em></h2>
+        <h2 class="section-title">Select, pay,<br><em>done.</em></h2>
         <div class="rule"></div>
-        <p class="body-text">No separate checkout. Click the packages you want, hit send, and submit your inquiry right on this page.</p>
+        <p class="body-text">Select your add-on packages in the checkout form below, enter your stay dates and any special notes, and pay securely on the spot with card, Apple Pay, or Google Pay.</p>
         <ol class="order-steps">
           <li class="order-step">
             <span class="order-step-num">1</span>
             <div class="order-step-text">
-              <h4>Click to Select Your Packages</h4>
-              <p>Each card is a tap. Select as many as you'd like — a running total appears at the bottom of the screen as you go.</p>
+              <h4>Browse the Packages</h4>
+              <p>Look through the add-on packages above and choose the ones that fit your stay.</p>
             </div>
           </li>
           <li class="order-step">
             <span class="order-step-num">2</span>
             <div class="order-step-text">
-              <h4>Hit "Send My Selections"</h4>
-              <p>The inquiry form opens on this page with your selected packages and total already filled in. Add your name and email, then submit.</p>
+              <h4>Select Them in Checkout</h4>
+              <p>Open the checkout form below, select your packages, and enter your stay dates and any special notes.</p>
             </div>
           </li>
           <li class="order-step">
             <span class="order-step-num">3</span>
             <div class="order-step-text">
-              <h4>Laura Invoices Through Your Platform</h4>
-              <p>She'll send payment through Airbnb, VRBO, or direct — whatever you booked on. Everything will be ready when you walk in.</p>
+              <h4>Pay Securely on the Spot</h4>
+              <p>Pay with card, Apple Pay, or Google Pay. Laura will have everything ready when you arrive.</p>
             </div>
           </li>
         </ol>
@@ -595,25 +519,23 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
   </div>
 </section>
 
-<!-- PACKAGE INQUIRY -->
+<!-- PACKAGE CHECKOUT -->
 <section class="inquiry-section" id="package-inquiry">
   <div class="inner">
     <div class="inquiry-grid reveal">
       <div class="inquiry-copy">
-        <span class="section-kicker">Send Your Selections</span>
-        <h2 class="section-title">Submit your inquiry<br><em>right on this page.</em></h2>
+        <span class="section-kicker">Checkout</span>
+        <h2 class="section-title">Select your packages<br><em>and pay securely.</em></h2>
         <div class="rule"></div>
-        <p class="body-text">Choose your packages, then complete the form. Your selected packages and estimated total fill in automatically. Laura will follow up and send the invoice through the platform you booked on.</p>
+        <p class="body-text">Select your add-on packages in the checkout form below, enter your stay dates and any special notes, and pay securely on the spot with card, Apple Pay, or Google Pay.</p>
       </div>
       <div class="inquiry-card">
-        <h3>Hidden Springs Package Inquiry</h3>
-        <p>Share your name, email, and any stay details. Phone is optional.</p>
-        <p class="inquiry-live-summary" id="inquirySelectionSummary">Select packages above to prefill this form.</p>
-        <p class="inquiry-live-note" id="inquirySelectionNote">Click Send My Selections to fill the form with your current packages and total.</p>
+        <h3>Package Checkout</h3>
+        <p>Choose your packages, share your stay dates and notes, then complete payment in the form.</p>
         <div class="inquiry-frame">
           <iframe
             src="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM"
-            style="width:100%;height:100%;border:none;border-radius:3px"
+            style="width:100%;height:1200px;min-height:1150px;border:none;border-radius:3px"
             id="inline-wI2Q3tFnWnanC8ehalCM"
             data-layout="{'id':'INLINE'}"
             data-trigger-type="alwaysShow"
@@ -623,13 +545,14 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
             data-deactivation-type="neverDeactivate"
             data-deactivation-value=""
             data-form-name="Hidden Springs Package Inquiry"
-            data-height="600"
+            data-height="1200"
             data-layout-iframe-id="inline-wI2Q3tFnWnanC8ehalCM"
             data-form-id="wI2Q3tFnWnanC8ehalCM"
             title="Hidden Springs Package Inquiry"
+            scrolling="yes"
           ></iframe>
         </div>
-        <p class="inquiry-fallback">If the form does not appear, <a id="inquiryFallbackLink" href="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM" target="_blank" rel="noopener">open the Hidden Springs Package Inquiry form</a>.</p>
+        <p class="inquiry-fallback">If the form does not appear, <a href="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM" target="_blank" rel="noopener">open the Hidden Springs Package Inquiry form</a>.</p>
       </div>
     </div>
   </div>
@@ -646,20 +569,6 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
     </div>
   </div>
 </div>
-
-<!-- STICKY ORDER BAR -->
-<div class="order-bar" id="orderBar">
-  <div class="order-bar-left">
-    <span class="order-bar-count" id="orderCount">0 packages selected</span>
-    <span class="order-bar-items" id="orderItems"></span>
-  </div>
-  <input class="order-bar-name" id="guestName" type="text" placeholder="Your name (optional)">
-  <div class="order-bar-total" id="orderTotal"><sup>$</sup>0</div>
-  <button class="order-bar-btn" id="orderBtn" onclick="sendOrder()">Send My Selections →</button>
-</div>
-
-<!-- CONFIRMATION FLASH -->
-<div class="confirm-flash" id="confirmFlash">Complete the form below. We will be in touch soon.</div>
 
 <!-- FOOTER -->
 <footer>
@@ -735,130 +644,6 @@ if ('IntersectionObserver' in window) {
 } else {
   revealAll();
 }
-
-// ── PACKAGE SELECTION ──
-const selected = new Set();
-
-function toggleCard(card) {
-  const name = card.dataset.name;
-  if (selected.has(name)) {
-    selected.delete(name);
-    card.classList.remove('selected');
-  } else {
-    selected.add(name);
-    card.classList.add('selected');
-  }
-  updateBar();
-}
-
-function updateBar() {
-  const bar = document.getElementById('orderBar');
-  const countEl = document.getElementById('orderCount');
-  const itemsEl = document.getElementById('orderItems');
-  const totalEl = document.getElementById('orderTotal');
-
-  const cards = document.querySelectorAll('.pkg-card');
-  let total = 0;
-  const names = [];
-
-  cards.forEach(card => {
-    if (selected.has(card.dataset.name)) {
-      total += parseInt(card.dataset.price);
-      names.push(card.dataset.name);
-    }
-  });
-
-  const count = names.length;
-  countEl.textContent = count === 0 ? '0 packages selected'
-    : count === 1 ? '1 package selected'
-    : `${count} packages selected`;
-  itemsEl.textContent = names.join(' · ');
-  totalEl.innerHTML = `<sup>$</sup>${total}`;
-
-  if (count > 0) {
-    bar.classList.add('visible');
-    // add bottom padding so content isn't hidden behind bar
-    document.body.style.paddingBottom = '80px';
-  } else {
-    bar.classList.remove('visible');
-    document.body.style.paddingBottom = '0';
-  }
-
-  updateInquirySummary();
-}
-
-const PACKAGE_FORM_BASE = 'https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM';
-let packageFormOpened = false;
-
-function getSelectionSummary() {
-  const cards = document.querySelectorAll('.pkg-card');
-  const lines = [];
-  let total = 0;
-
-  cards.forEach(card => {
-    if (selected.has(card.dataset.name)) {
-      const price = parseInt(card.dataset.price);
-      total += price;
-      lines.push(`${card.dataset.name} ($${price})`);
-    }
-  });
-
-  if (!lines.length) return '';
-  return `Selected packages:\n${lines.join('\n')}\nEstimated total: $${total}`;
-}
-
-function buildPackageFormSrc() {
-  const params = new URLSearchParams();
-  const summary = getSelectionSummary();
-  if (summary) params.set('selected_packages_stay_details', summary);
-  const guestName = document.getElementById('guestName').value.trim();
-  if (guestName) params.set('full_name', guestName);
-  const query = params.toString();
-  return query ? `${PACKAGE_FORM_BASE}?${query}` : PACKAGE_FORM_BASE;
-}
-
-function updateInquirySummary() {
-  const summaryEl = document.getElementById('inquirySelectionSummary');
-  const noteEl = document.getElementById('inquirySelectionNote');
-  const fallback = document.getElementById('inquiryFallbackLink');
-  const summary = getSelectionSummary();
-  if (summaryEl) {
-    summaryEl.textContent = summary || 'Select packages above to prefill this form.';
-  }
-  if (noteEl) {
-    noteEl.textContent = packageFormOpened
-      ? 'If you change packages after opening the form, update the details field to match this latest summary.'
-      : 'Click Send My Selections to fill the form with your current packages and total.';
-  }
-  if (fallback) fallback.setAttribute('href', buildPackageFormSrc());
-}
-
-function syncPackageForm() {
-  const iframe = document.getElementById('inline-wI2Q3tFnWnanC8ehalCM');
-  if (!iframe) return;
-  const nextSrc = buildPackageFormSrc();
-  if (iframe.getAttribute('src') !== nextSrc) {
-    iframe.setAttribute('src', nextSrc);
-  }
-  updateInquirySummary();
-}
-
-function sendOrder() {
-  if (selected.size === 0) return;
-
-  packageFormOpened = true;
-  syncPackageForm();
-
-  const inquiry = document.getElementById('package-inquiry');
-  if (inquiry) inquiry.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-  const flash = document.getElementById('confirmFlash');
-  flash.classList.add('show');
-  setTimeout(() => flash.classList.remove('show'), 4000);
-}
-
-document.getElementById('guestName').addEventListener('change', updateInquirySummary);
-updateInquirySummary();
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body>
