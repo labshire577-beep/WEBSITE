@@ -253,6 +253,8 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
 .inquiry-frame iframe{width:100%;height:600px;border:none;border-radius:3px;display:block}
 .inquiry-fallback{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:.9rem}
 .inquiry-fallback a{color:var(--accent-green);border-bottom:1px solid rgba(74,122,82,.28)}
+.inquiry-live-summary{font-family:var(--body);font-size:.86rem;color:var(--mid);white-space:pre-line;background:var(--section-alt);border:1px solid var(--bdr);border-radius:3px;padding:.85rem 1rem;margin:0 0 1rem}
+.inquiry-live-note{font-family:var(--sans);font-size:.72rem;color:var(--muted);margin:-.4rem 0 1rem}
 
 /* SCROLL REVEAL */
 .reveal{opacity:1;transform:translateY(0);transition:opacity .65s ease,transform .65s ease}
@@ -606,6 +608,8 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
       <div class="inquiry-card">
         <h3>Hidden Springs Package Inquiry</h3>
         <p>Share your name, email, and any stay details. Phone is optional.</p>
+        <p class="inquiry-live-summary" id="inquirySelectionSummary">Select packages above to prefill this form.</p>
+        <p class="inquiry-live-note" id="inquirySelectionNote">Click Send My Selections to fill the form with your current packages and total.</p>
         <div class="inquiry-frame">
           <iframe
             src="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM"
@@ -625,7 +629,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
             title="Hidden Springs Package Inquiry"
           ></iframe>
         </div>
-        <p class="inquiry-fallback">If the form does not appear, <a href="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM" target="_blank" rel="noopener">open the Hidden Springs Package Inquiry form</a>.</p>
+        <p class="inquiry-fallback">If the form does not appear, <a id="inquiryFallbackLink" href="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM" target="_blank" rel="noopener">open the Hidden Springs Package Inquiry form</a>.</p>
       </div>
     </div>
   </div>
@@ -780,7 +784,7 @@ function updateBar() {
     document.body.style.paddingBottom = '0';
   }
 
-  if (packageFormOpened) syncPackageForm();
+  updateInquirySummary();
 }
 
 const PACKAGE_FORM_BASE = 'https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM';
@@ -813,6 +817,22 @@ function buildPackageFormSrc() {
   return query ? `${PACKAGE_FORM_BASE}?${query}` : PACKAGE_FORM_BASE;
 }
 
+function updateInquirySummary() {
+  const summaryEl = document.getElementById('inquirySelectionSummary');
+  const noteEl = document.getElementById('inquirySelectionNote');
+  const fallback = document.getElementById('inquiryFallbackLink');
+  const summary = getSelectionSummary();
+  if (summaryEl) {
+    summaryEl.textContent = summary || 'Select packages above to prefill this form.';
+  }
+  if (noteEl) {
+    noteEl.textContent = packageFormOpened
+      ? 'If you change packages after opening the form, update the details field to match this latest summary.'
+      : 'Click Send My Selections to fill the form with your current packages and total.';
+  }
+  if (fallback) fallback.setAttribute('href', buildPackageFormSrc());
+}
+
 function syncPackageForm() {
   const iframe = document.getElementById('inline-wI2Q3tFnWnanC8ehalCM');
   if (!iframe) return;
@@ -820,6 +840,7 @@ function syncPackageForm() {
   if (iframe.getAttribute('src') !== nextSrc) {
     iframe.setAttribute('src', nextSrc);
   }
+  updateInquirySummary();
 }
 
 function sendOrder() {
@@ -836,9 +857,8 @@ function sendOrder() {
   setTimeout(() => flash.classList.remove('show'), 4000);
 }
 
-document.getElementById('guestName').addEventListener('change', () => {
-  if (packageFormOpened) syncPackageForm();
-});
+document.getElementById('guestName').addEventListener('change', updateInquirySummary);
+updateInquirySummary();
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body>
