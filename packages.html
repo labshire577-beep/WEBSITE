@@ -242,6 +242,18 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
 }
 .confirm-flash.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* PACKAGE INQUIRY FORM */
+.inquiry-section{background:var(--page-bg);padding:6rem 2rem 8rem;border-top:1px solid var(--bdr);scroll-margin-top:5.5rem}
+.inquiry-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start}
+.inquiry-copy .rule{margin:1.2rem 0}
+.inquiry-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;padding:1.6rem 1.4rem 1.2rem;box-shadow:0 4px 28px rgba(30,48,34,.06)}
+.inquiry-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:300;font-style:italic;color:var(--forest);margin-bottom:.55rem}
+.inquiry-card p{font-family:var(--body);font-size:.91rem;color:var(--mid);line-height:1.82;margin-bottom:1.1rem}
+.inquiry-frame{width:100%;min-height:600px;background:var(--warm);border:1px solid var(--bdr);border-radius:3px;overflow:hidden}
+.inquiry-frame iframe{width:100%;height:600px;border:none;border-radius:3px;display:block}
+.inquiry-fallback{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:.9rem}
+.inquiry-fallback a{color:var(--accent-green);border-bottom:1px solid rgba(74,122,82,.28)}
+
 /* SCROLL REVEAL */
 .reveal{opacity:1;transform:translateY(0);transition:opacity .65s ease,transform .65s ease}
 .reveal.animated{opacity:0;transform:translateY(20px)}
@@ -265,11 +277,12 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
   .pkg-body{border-left:none;border-top:1px solid var(--bdr)}
   .pkg-meta{flex-direction:row;align-items:center;border-left:none;border-top:1px solid var(--bdr);padding:1.2rem 2rem;justify-content:space-between}
   .order-grid{grid-template-columns:1fr}
+  .inquiry-grid{grid-template-columns:1fr;gap:2rem}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
   .page-hero{padding:8.5rem 1.25rem 4.5rem}
-  .packages-section,.order-section{padding:4rem 1.25rem}
+  .packages-section,.order-section,.inquiry-section{padding:4rem 1.25rem 6.5rem}
   .how-strip{padding:2.5rem 1.25rem}
   .back-cta{padding:4rem 1.25rem}
   .back-cta-btns{flex-direction:column;align-items:center}
@@ -319,7 +332,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
       <span class="how-num">2</span>
       <div>
         <h3>Send Your Selections</h3>
-        <p>Hit the "Send My Selections" button and your email app opens with a pre-written message listing everything you chose — ready to send in one tap.</p>
+        <p>Hit the "Send My Selections" button to open the inquiry form on this page. Your chosen packages and running total fill in automatically. Add your details and submit.</p>
       </div>
     </div>
     <div class="how-step">
@@ -537,7 +550,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
         <span class="section-kicker">How to Add a Package</span>
         <h2 class="section-title">Select, send,<br><em>done.</em></h2>
         <div class="rule"></div>
-        <p class="body-text">No separate checkout, no third-party apps. Click the packages you want, hit send, and your email opens with everything already written out.</p>
+        <p class="body-text">No separate checkout. Click the packages you want, hit send, and submit your inquiry right on this page.</p>
         <ol class="order-steps">
           <li class="order-step">
             <span class="order-step-num">1</span>
@@ -550,7 +563,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
             <span class="order-step-num">2</span>
             <div class="order-step-text">
               <h4>Hit "Send My Selections"</h4>
-              <p>Your email app opens with a pre-written message listing exactly what you chose. Add your name, hit send — that's it.</p>
+              <p>The inquiry form opens on this page with your selected packages and total already filled in. Add your name and email, then submit.</p>
             </div>
           </li>
           <li class="order-step">
@@ -580,6 +593,44 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
   </div>
 </section>
 
+<!-- PACKAGE INQUIRY -->
+<section class="inquiry-section" id="package-inquiry">
+  <div class="inner">
+    <div class="inquiry-grid reveal">
+      <div class="inquiry-copy">
+        <span class="section-kicker">Send Your Selections</span>
+        <h2 class="section-title">Submit your inquiry<br><em>right on this page.</em></h2>
+        <div class="rule"></div>
+        <p class="body-text">Choose your packages, then complete the form. Your selected packages and estimated total fill in automatically. Laura will follow up and send the invoice through the platform you booked on.</p>
+      </div>
+      <div class="inquiry-card">
+        <h3>Hidden Springs Package Inquiry</h3>
+        <p>Share your name, email, and any stay details. Phone is optional.</p>
+        <div class="inquiry-frame">
+          <iframe
+            src="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM"
+            style="width:100%;height:100%;border:none;border-radius:3px"
+            id="inline-wI2Q3tFnWnanC8ehalCM"
+            data-layout="{'id':'INLINE'}"
+            data-trigger-type="alwaysShow"
+            data-trigger-value=""
+            data-activation-type="alwaysActivated"
+            data-activation-value=""
+            data-deactivation-type="neverDeactivate"
+            data-deactivation-value=""
+            data-form-name="Hidden Springs Package Inquiry"
+            data-height="600"
+            data-layout-iframe-id="inline-wI2Q3tFnWnanC8ehalCM"
+            data-form-id="wI2Q3tFnWnanC8ehalCM"
+            title="Hidden Springs Package Inquiry"
+          ></iframe>
+        </div>
+        <p class="inquiry-fallback">If the form does not appear, <a href="https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM" target="_blank" rel="noopener">open the Hidden Springs Package Inquiry form</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- BACK CTA -->
 <div class="back-cta">
   <div class="back-cta-inner reveal">
@@ -604,7 +655,7 @@ footer{background:var(--forest);color:rgba(248,244,238,.55);padding:4rem 2rem 2r
 </div>
 
 <!-- CONFIRMATION FLASH -->
-<div class="confirm-flash" id="confirmFlash">✓ Opening your email — we'll be in touch soon!</div>
+<div class="confirm-flash" id="confirmFlash">Complete the form below. We will be in touch soon.</div>
 
 <!-- FOOTER -->
 <footer>
@@ -728,11 +779,13 @@ function updateBar() {
     bar.classList.remove('visible');
     document.body.style.paddingBottom = '0';
   }
+
+  syncPackageForm();
 }
 
-function sendOrder() {
-  if (selected.size === 0) return;
+const PACKAGE_FORM_BASE = 'https://api.leadconnectorhq.com/widget/form/wI2Q3tFnWnanC8ehalCM';
 
+function getSelectionSummary() {
   const cards = document.querySelectorAll('.pkg-card');
   const lines = [];
   let total = 0;
@@ -741,26 +794,48 @@ function sendOrder() {
     if (selected.has(card.dataset.name)) {
       const price = parseInt(card.dataset.price);
       total += price;
-      lines.push(`  • ${card.dataset.name} — $${price}`);
+      lines.push(`${card.dataset.name} ($${price})`);
     }
   });
 
+  if (!lines.length) return '';
+  return `Selected packages:\n${lines.join('\n')}\nEstimated total: $${total}`;
+}
+
+function buildPackageFormSrc() {
+  const params = new URLSearchParams();
+  const summary = getSelectionSummary();
+  if (summary) params.set('selected_packages_stay_details', summary);
   const guestName = document.getElementById('guestName').value.trim();
-  const greeting = guestName ? `Hi Laura,\n\nThis is ${guestName}.` : 'Hi Laura,';
+  if (guestName) params.set('full_name', guestName);
+  const query = params.toString();
+  return query ? `${PACKAGE_FORM_BASE}?${query}` : PACKAGE_FORM_BASE;
+}
 
-  const subject = encodeURIComponent('Package Request — Hidden Springs Cottage');
-  const body = encodeURIComponent(
-    `${greeting}\n\nI'd like to add the following package(s) to my upcoming stay:\n\n${lines.join('\n')}\n\nEstimated total: $${total}\n\nPlease send the invoice when ready. Thank you!`
-  );
+function syncPackageForm() {
+  const iframe = document.getElementById('inline-wI2Q3tFnWnanC8ehalCM');
+  if (!iframe) return;
+  const nextSrc = buildPackageFormSrc();
+  if (iframe.getAttribute('src') !== nextSrc) {
+    iframe.setAttribute('src', nextSrc);
+  }
+}
 
-  const email = 'labshire577@gmail.com';
-  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+function sendOrder() {
+  if (selected.size === 0) return;
 
-  // Show confirmation flash
+  syncPackageForm();
+
+  const inquiry = document.getElementById('package-inquiry');
+  if (inquiry) inquiry.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   const flash = document.getElementById('confirmFlash');
   flash.classList.add('show');
   setTimeout(() => flash.classList.remove('show'), 4000);
 }
+
+document.getElementById('guestName').addEventListener('change', syncPackageForm);
 </script>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body>
 </html>
